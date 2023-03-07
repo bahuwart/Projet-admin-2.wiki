@@ -1,5 +1,10 @@
 # Analyse cloud
 ## Identification des besoins fonctionnels pour l'hébergement des containers
+  - Délocaliser les services actuels dans le cloud.
+  - Conteneurisation des services pour faciliter le changement d'hébergement et la mise en production.
+  - Accès interne aux services de l'entreprise par les employés.
+  - Site web vitrine accès en externe.
+  - Site web B2B pour les clients de Woodytoys.
 ## Identification des besoins techniques découlant de l'étape précédente
 ## Identification des choix architecturaux à poser :
  - ### Discussion des alternatives possibles

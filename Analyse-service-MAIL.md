@@ -52,8 +52,8 @@ Pour le choix des clients de messageries, il existe de nombreuses alternatives. 
 6.	Il est également important de configurer les paramètres de sécurité pour le serveur de messagerie. Comme configurer le pare-feu pour permettre uniquement les connexions entrantes et sortantes sur les ports nécessaires pour les services de messagerie. L’utilisation des certificats SSL/TLS (qui font parti de la structure SASL) pour chiffrer les connexions et éviter la fuite d'informations sensibles est une bonne idée.
 7.	Mise en place d'un système de sauvegarde régulière des serveurs mail et des boîtes mail des utilisateurs pour éviter de perdre des informations en cas de problèmes.
 # 6.	Sources.
-*	https://medium.com/swlh/setting-your-own-mail-server-in-10-steps-56bcf9b88c7d
-*	https://geekflare.com/self-hosted-email-server/
-*	https://www.plesk.com/blog/various/postfix-vs-sendmail-vs-exim/
-*	https://fr.wikipedia.org/wiki/Simple_Authentication_and_Security_Layer
+*	https://medium.com/swlh/setting-your-own-mail-server-in-10-steps-56bcf9b88c7d consulté pour la dernière fois le 6/3/2023
+*	https://geekflare.com/self-hosted-email-server/ consulté pour la dernière fois le 6/3/2023
+*	https://www.plesk.com/blog/various/postfix-vs-sendmail-vs-exim/ consulté pour la dernière fois le 6/3/2023
+*	https://fr.wikipedia.org/wiki/Simple_Authentication_and_Security_Layer consulté pour la dernière fois le 6/3/2023
 *	ChatGPT

@@ -21,6 +21,8 @@
 
 utilisation d'une solution Open Source telle que Postfix pour la gestion du serveur de messagerie et la communication entre les serveurs (MTA) et Dovecot pour la gestion des boîtes mail. Pour l'accès aux e-mails, il serait possible d'utiliser un client de messagerie classique comme Outlook.
 
+Bien évidemment ces services seront utilisés sur un OS linux car la grande majorité des serveurs utilisent cet OS.
+
 Dovecot et Postfix sont une bonne solution car ils possèdent des outils intégrés qui leurs permettent de facilement se configurer ensemble. https://www.dovecot.org/
 
 L'utilisation de ces logiciels Open Source permettrait à WoodyToys de bénéficier d'une solution gratuite et adaptable à leurs besoins spécifiques.
@@ -47,7 +49,7 @@ Pour le choix des clients de messageries, il existe de nombreuses alternatives. 
 3.	Une fois Postfix et Dovecot installé , configurer en fonction des besoins . Pour Postfix, les paramètres de base, tels que le nom de domaine, les restrictions d'envoi, les paramètres de sécurité, etc. Pour Dovecot,  les paramètres de stockage, les restrictions d'accès, les protocoles à utiliser, etc.
 4.	Après avoir configuré Postfix et Dovecot, créer des comptes de messagerie pour les employés de WoodyToys en utilisant le format nom.prenom@woodytoys.be. Ensuite, créer une boîte mail pour chaque compte d'utilisateur en utilisant Dovecot. Egalement configurer les adresses mail génériques, comme contact@woodytoys.be et b2b@woodytoys.be.
 5.	Une fois les comptes de messagerie configuré, configurer un client mail sur les ordinateurs des employés. Dans notre cas Microsoft Outlook. 
-6.	Il est également important de configurer les paramètres de sécurité pour le serveur de messagerie. Comme configurer le pare-feu pour permettre uniquement les connexions entrantes et sortantes sur les ports nécessaires pour les services de messagerie. L’utilisation des certificats SSL/TLS pour chiffrer les connexions et éviter la fuite d'informations sensibles est une bonne idée.
+6.	Il est également important de configurer les paramètres de sécurité pour le serveur de messagerie. Comme configurer le pare-feu pour permettre uniquement les connexions entrantes et sortantes sur les ports nécessaires pour les services de messagerie. L’utilisation des certificats SSL/TLS (qui font parti de la structure SASL) pour chiffrer les connexions et éviter la fuite d'informations sensibles est une bonne idée.
 7.	Mise en place d'un système de sauvegarde régulière des serveurs mail et des boîtes mail des utilisateurs pour éviter de perdre des informations en cas de problèmes.
 # 6.	Sources.
 *	https://medium.com/swlh/setting-your-own-mail-server-in-10-steps-56bcf9b88c7d

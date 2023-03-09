@@ -39,3 +39,4 @@ Nous avons choisis le cloud car c'est la solution qui réponds le mieux au besoi
 - [2] My CTO Friend FR, [Hébergement Cloud vs Server, Quelle Différence ?](https://www.youtube.com/watch?v=o843Zl8vWp4), 22 déc. 2020, consulté le  07/03/2023.
 - [3] Avi [8 meilleures plates-formes d'hébergement Docker pour vos conteneurs](https://geekflare.com/fr/docker-hosting-platforms/), 15 février 2023, consulté le 07/03/23
 - [4] Philippe [Hébergement mutualisé : les avantages et les inconvénients](https://www.7-dragons.com/entreprenariat/hebergement-mutualise-les-avantages-et-les-inconvenients/#Quest-ce_quun_hebergement_mutualise%E2%80%89), le 19 novembre 2021, consulté le 07/03/23
+- [5] Cookie Connecté [Comprendre les modèles de Cloud (IaaS, PaaS, SaaS, CaaS, FaaS)](https://www.youtube.com/watch?v=Al-E4C69UmQ), 15 juin 2020, consulté le 07/03/23

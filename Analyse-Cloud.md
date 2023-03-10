@@ -68,3 +68,5 @@ En résumé, Nous avons décidé de partir sur la solution que Microsoft Azure p
 - [4] Philippe [Hébergement mutualisé : les avantages et les inconvénients](https://www.7-dragons.com/entreprenariat/hebergement-mutualise-les-avantages-et-les-inconvenients/#Quest-ce_quun_hebergement_mutualise%E2%80%89), le 19 novembre 2021, consulté le 07/03/23
 - [5] Cookie Connecté [Comprendre les modèles de Cloud (IaaS, PaaS, SaaS, CaaS, FaaS)](https://www.youtube.com/watch?v=Al-E4C69UmQ), 15 juin 2020, consulté le 07/03/23
 - [6] Microsoft Azure [Passerelle VPN](https://azure.microsoft.com/fr-fr/products/vpn-gateway/), consulté le 08/03/23
+- [7] AWS [AWS](https://aws.amazon.com/fr/), consulté le 08/03/23
+- [8] GCP [Google Cloud Platform](https://cloud.google.com/?hl=fr), consulté le 09/03/23

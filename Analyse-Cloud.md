@@ -15,8 +15,8 @@ Pour répondre au besoins cité si dessus il faudra mettre en place les élémen
 - Configuration de compte utilisateur et de politique de sécurité.
 ## Identification des choix architecturaux à poser :
  - ### Discussion des alternatives possibles
-   - Serveur mutualisé.
-   - Serveur dédié.
+   - Serveur mutualisé
+   - Serveur dédié
    - Service Cloud
  - ### Justification du choix posé
 Nous avons choisis le cloud car c'est la solution qui réponds le mieux au besoin de woodytoys. En effet le cloud dispose d'avantages très intéressant dont : 

@@ -7,7 +7,6 @@
 # 2.	Identification des besoins techniques découlant de l'étape précédente
 *	Un serveur de messagerie pour gérer les adresses mail des employés et les adresses mail génériques qui fonctionne avec les protocoles IMAP et STMP
 *	Une infrastructure pour permettre aux employés d'accéder à leur mail depuis les postes de l'entreprise, ainsi qu'en déplacement ou à domicile (par exemple, un serveur de messagerie accessible via Internet), d’où le protocole IMAP et non le protocole POP3
-*	Une configuration de sécurité pour protéger les données des employés et des clients grâce notamment au cryptage (SASL)
 *	Des sauvegardes régulières des données pour garantir la disponibilité et la récupération des e-mails en cas de panne ou de perte de données
 *	Pour mettre en place des adresses mail sous le format [nom.prenom@woodytoys.be](mailto:nom.prenom@woodytoys.be) il faut en plus du serveur messagerie, mettre en place un annuaire LDAP.  qui permettra de centraliser les informations d'identification et de simplifier la gestion des utilisateurs.
 
@@ -16,6 +15,7 @@
 *	Dans le premier cas, facilité d’utilisation. Mais potentiels problèmes de sécurité et de confidentialité ainsi qu’un prix bien plus important.
 *	Dans le second cas, serveurs locaux à l’entreprise mais difficulté de maintenance et de mise en place. Par contre gain de sécurité et de confidentialité, coût moindre sur le long terme.
 *	La seconde option est la meilleure. La mettre en place de façon à favorisé sa migration implique de la conteneuriser sur le cloud de l’entreprise. 
+*       Comment sauvegarder les données en cas de crash ? 
 
 # 4.	Choix des solutions logicielles
 
@@ -28,6 +28,8 @@ Dovecot et Postfix sont une bonne solution car ils possèdent des outils intégr
 L'utilisation de ces logiciels Open Source permettrait à WoodyToys de bénéficier d'une solution gratuite et adaptable à leurs besoins spécifiques.
 
 En utilisant des logiciels Open Source, WoodyToys peut également avoir un plus grand contrôle sur les données de l'entreprise, car ils ne sont pas stockés sur des serveurs tiers comme c'est le cas avec Google Workspace. Cela peut être important pour garantir la confidentialité et la sécurité.
+
+Pour ce qui est de la sauvegarde des données. Une façon simple est d'utiliser un logiciel de sauvegarde comme OfflineIMAP qui permet la récupération des données. Ce logiciel peut-être configuré sur le cloud avec Docker pour garantir son isolement et ainsi amélioré sa sécurité.
 
 Enfin, l'utilisation de clients de messagerie classiques permettrait aux employés de WoodyToys de consulter et d'envoyer des e-mails à partir de leur poste de travail, ainsi que de n'importe quel autre appareil avec une connexion Internet, sans avoir besoin de transférer les données sur les serveurs de Google si une solution comme Google Workspace était utilisée.
 
@@ -49,8 +51,7 @@ Pour le choix des clients de messageries, il existe de nombreuses alternatives. 
 3.	Une fois Postfix et Dovecot installé , configurer en fonction des besoins . Pour Postfix, les paramètres de base, tels que le nom de domaine, les restrictions d'envoi, les paramètres de sécurité, etc. Pour Dovecot,  les paramètres de stockage, les restrictions d'accès, les protocoles à utiliser, etc.
 4.	Après avoir configuré Postfix et Dovecot, créer des comptes de messagerie pour les employés de WoodyToys en utilisant le format nom.prenom@woodytoys.be. Ensuite, créer une boîte mail pour chaque compte d'utilisateur en utilisant Dovecot. Egalement configurer les adresses mail génériques, comme contact@woodytoys.be et b2b@woodytoys.be.
 5.	Une fois les comptes de messagerie configuré, configurer un client mail sur les ordinateurs des employés. Dans notre cas Microsoft Outlook. 
-6.	Il est également important de configurer les paramètres de sécurité pour le serveur de messagerie. Comme configurer le pare-feu pour permettre uniquement les connexions entrantes et sortantes sur les ports nécessaires pour les services de messagerie. L’utilisation des certificats SSL/TLS (qui font parti de la structure SASL) pour chiffrer les connexions et éviter la fuite d'informations sensibles est une bonne idée.
-7.	Mise en place d'un système de sauvegarde régulière des serveurs mail et des boîtes mail des utilisateurs pour éviter de perdre des informations en cas de problèmes.
+6.	Mise en place d'un système de sauvegarde régulière des serveurs mail et des boîtes mail des utilisateurs pour éviter de perdre des informations en cas de problèmes.
 # 6.	Sources.
 *	https://medium.com/swlh/setting-your-own-mail-server-in-10-steps-56bcf9b88c7d consulté pour la dernière fois le 6/3/2023
 *	https://geekflare.com/self-hosted-email-server/ consulté pour la dernière fois le 6/3/2023

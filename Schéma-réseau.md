@@ -1,3 +1,6 @@
+
+![schema_reseau](https://user-images.githubusercontent.com/116923453/225016192-62300104-8517-4f6e-a19c-e9794e030cdb.png)
+
 # Explication
 ### DMZ
 Dans la DMZ se trouve les services services qui peuvent être joins depuis internet. Ces services sont sont moins sécurisés car ils n'ont qu'un firewall entre eux et internet. Les services de la DMZ comprennent : 

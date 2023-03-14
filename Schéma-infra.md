@@ -1,5 +1,5 @@
 # Schéma de l'infrastructure de conteneurisation
-![infrastructure-conteneurs](https://user-images.githubusercontent.com/116923453/225044439-2c2bb82b-09b3-4da8-b35c-50e5104872bb.png)
+![Infrastructure](https://user-images.githubusercontent.com/116266177/225056251-5e4c40b6-f2bf-4e56-9059-d554ce04257a.png)
 ## Explication
 - Azure VNet : Azure permet de créer un réseau virtuel dans lequel on peut définir toutes les zones ainsi que l'accès à leur services. Ainsi qu'attribuer des adresses IP publiques pour accéder par exemple aux sites web.
 - Azure passerelle VPN : permet de communiquer entre les zones de manière sécurisé et chiffrer.

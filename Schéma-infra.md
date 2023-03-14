@@ -4,4 +4,4 @@
 - Azure VNet : Azure permet de créer un réseau virtuel dans lequel on peut définir toutes les zones ainsi que l'accès à leur services.
 - Azure passerelle VPN : permet de communiquer entre les zones de manière sécurisé et chiffrer.
 - Azure Container Instances : permet de lancer des containers docker.
-- Azure firewall : permet de placer des firewalls pour contrôler le trafic entrant.
+- Azure firewall : permet de placer des firewalls pour contrôler le trafic.

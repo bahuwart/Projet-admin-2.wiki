@@ -3,10 +3,10 @@
 
 # Explication
 ### DMZ
-Dans la DMZ se trouve les services services qui peuvent être joins depuis internet. Ces services sont sont moins sécurisés car ils n'ont qu'un firewall entre eux et internet. Les services de la DMZ comprennent : 
+Dans la DMZ se trouve les services qui peuvent être joins depuis internet. Ces services sont moins sécurisés car ils n'ont qu'un firewall entre eux et internet. Les services de la DMZ comprennent : 
 - le web vitrine
 - le service mail
-- le web dynamique
+- le web dynamique (B2B)
 - le SOA externe
 
 ### Trusted zone

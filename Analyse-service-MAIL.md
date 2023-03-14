@@ -72,4 +72,5 @@ Pour le choix des clients de messageries, il existe de nombreuses alternatives. 
 *	https://geekflare.com/self-hosted-email-server/ consulté pour la dernière fois le 6/3/2023
 *	https://www.plesk.com/blog/various/postfix-vs-sendmail-vs-exim/ consulté pour la dernière fois le 6/3/2023
 *	https://fr.wikipedia.org/wiki/Simple_Authentication_and_Security_Layer consulté pour la dernière fois le 6/3/2023
+* https://irp.nain-t.net/doku.php/200messagerie:030postfix3:start consulté pour la dernière fois le 13/3/2023
 *	ChatGPT : J'ai utilisé l'outil ChatGPT d'abord en lui posant des questions large du style (comment devrais je mettre en place un service web de A à Z) pour ensuite affiner ses réponses. Lors des réponses du chat bot, j'allais systématiquement vérifier ses réponses sur des sites internet fiables. je lui demandais de répondre à mes questions sur base du cahier des charges que je lui avait préalablement donné.  

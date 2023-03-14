@@ -36,7 +36,7 @@ En résumé, l'utilisation de logiciels Open Source tels que Postfix et Dovecot,
 Autres alternatives à Postfix : Exim et SendMail. SendMail est une solution dépassée mais qui était très populaire par le passé. Exim est une très bonne alternative car elle est aussi facilement configurable avec Dovecot. Ces deux autres solutions sont Open sources comme Postfix. 
 Le choix de Postfix plutôt que Exim est notamment motivé pour des raisons de sécurité, en effet Postfix est réputé pour sa sécurité, ce qui est un atout crucial pour une entreprise. 
 
-Autres alternatives à Dovecot : Courier IMAP ou Cyrus IMAP. Ceux-ci sont les 2 principaux concurrents à Dovecot mais ne représente qu’une petite part de marché dans un secteur ou Dovecot est en position de presque monopole. Pour des questions d’interopérabilité et de facilité d’utilisation, Dovecort reste la meilleure solution de serveur mail
+Autres alternatives à Dovecot : Courier Mail Server ou Cyrus IMAP. Ceux-ci sont les 2 principaux concurrents à Dovecot mais ne représente qu’une petite part de marché dans un secteur ou Dovecot est en position de presque monopole. Pour des questions d’interopérabilité et de facilité d’utilisation, Dovecort reste la meilleure solution de serveur mail
 
 Pour le choix des clients de messageries, il existe de nombreuses alternatives. Les choix entre ces alternatives sont plus motivés par préférences quand à l’interface utilisateur que pour des raisons de performances ou de sécurité. Outlook étant un client simple et reconnu. Son choix parait être judicieux.
 ### Tableau de comparaison entre Postfix, Exim et Sendmail 
@@ -48,8 +48,8 @@ Pour le choix des clients de messageries, il existe de nombreuses alternatives. 
 | Spamtraps | oui | oui |oui|
 | anti-spam | ajouts externes| paramètres + SpamAssassin |paramètres + SpamAssassin |
 
-### Tableau de comparaison entre Dovecot, Courier Mail Server et Cyrus
-|Caractéristique | Cyrus | Courier Mail Server | Dovecot |
+### Tableau de comparaison entre Dovecot, Courier Mail Server et Cyrus IMAP
+|Caractéristique | Cyrus IMAP | Courier Mail Server | Dovecot |
 | -------------- | ------ | ----- | ------ |
 | Documentation | complète | normal | normal |
 | accessibilité| gratuit + open source | gratuit + open source| gratuit + open source |
@@ -59,12 +59,11 @@ Pour le choix des clients de messageries, il existe de nombreuses alternatives. 
 # 5.	Synthèse de la solution finale et de son architecture : Description de l'ensemble et identification des éléments importants de la configuration.
 
 ## En conclusion, pour mettre en place un service mail de A à Z il faut :
-1.	acheter un nom de domaine grâce à des sites web comme OVH, Gandi ou Namecheap pour cela.
-2.	Ensuite, installer un serveur mail sur un serveur dédié ou sur une machine virtuelle. Et dans ce cas Postfix. Pour l'envoi de mails et Dovecot pour la gestion des boîtes aux lettres. Ces deux logiciels sont largement utilisés et sont open source.
-3.	Une fois Postfix et Dovecot installé , configurer en fonction des besoins . Pour Postfix, les paramètres de base, tels que le nom de domaine, les restrictions d'envoi, les paramètres de sécurité, etc. Pour Dovecot,  les paramètres de stockage, les restrictions d'accès, les protocoles à utiliser, etc.
-4.	Après avoir configuré Postfix et Dovecot, créer des comptes de messagerie pour les employés de WoodyToys en utilisant le format nom.prenom@woodytoys.be. Ensuite, créer une boîte mail pour chaque compte d'utilisateur en utilisant Dovecot. Egalement configurer les adresses mail génériques, comme contact@woodytoys.be et b2b@woodytoys.be.
-5.	Une fois les comptes de messagerie configuré, configurer un client mail sur les ordinateurs des employés. Dans notre cas Microsoft Outlook. 
-6.	Mise en place d'un système de sauvegarde régulière des serveurs mail et des boîtes mail des utilisateurs pour éviter de perdre des informations en cas de problèmes.
+1.	Ensuite, installer un serveur mail sur un serveur dédié ou sur une machine virtuelle. Et dans ce cas Postfix. Pour l'envoi de mails et Dovecot pour la gestion des boîtes aux lettres. Ces deux logiciels sont largement utilisés et sont open source.
+2.	Une fois Postfix et Dovecot installé , configurer en fonction des besoins . Pour Postfix, les paramètres de base, tels que le nom de domaine, les restrictions d'envoi, les paramètres de sécurité, etc. Pour Dovecot,  les paramètres de stockage, les restrictions d'accès, les protocoles à utiliser, etc.
+3.	Après avoir configuré Postfix et Dovecot, créer des comptes de messagerie pour les employés de WoodyToys en utilisant le format nom.prenom@woodytoys.be. Ensuite, créer une boîte mail pour chaque compte d'utilisateur en utilisant Dovecot. Egalement configurer les adresses mail génériques, comme contact@woodytoys.be et b2b@woodytoys.be.
+4.	Une fois les comptes de messagerie configuré, configurer un client mail sur les ordinateurs des employés. Dans notre cas Microsoft Outlook. 
+5.	Mise en place d'un système de sauvegarde régulière des serveurs mail et des boîtes mail des utilisateurs pour éviter de perdre des informations en cas de problèmes.
 # 6.	Sources.
 *	https://medium.com/swlh/setting-your-own-mail-server-in-10-steps-56bcf9b88c7d consulté pour la dernière fois le 6/3/2023
 *	https://geekflare.com/self-hosted-email-server/ consulté pour la dernière fois le 6/3/2023

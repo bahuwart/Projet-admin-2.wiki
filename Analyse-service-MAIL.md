@@ -21,8 +21,6 @@
 
 utilisation d'une solution Open Source telle que Postfix pour la gestion du serveur de messagerie et la communication entre les serveurs (MTA) et Dovecot pour la gestion des boîtes mail. Pour l'accès aux e-mails, il serait possible d'utiliser un client de messagerie classique comme Outlook.
 
-Bien évidemment ces services seront utilisés sur un OS linux car la grande majorité des serveurs utilisent cet OS.
-
 Dovecot et Postfix sont une bonne solution car ils possèdent des outils intégrés qui leurs permettent de facilement se configurer ensemble. https://www.dovecot.org/
 
 L'utilisation de ces logiciels Open Source permettrait à WoodyToys de bénéficier d'une solution gratuite et adaptable à leurs besoins spécifiques.

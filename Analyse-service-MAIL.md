@@ -15,7 +15,7 @@
 *	Dans le premier cas, facilité d’utilisation. Mais potentiels problèmes de sécurité et de confidentialité ainsi qu’un prix bien plus important.
 *	Dans le second cas, serveurs locaux à l’entreprise mais difficulté de maintenance et de mise en place. Par contre gain de sécurité et de confidentialité, coût moindre sur le long terme.
 *	La seconde option est la meilleure. La mettre en place de façon à favorisé sa migration implique de la conteneuriser sur le cloud de l’entreprise. 
-*       Comment sauvegarder les données en cas de crash ? 
+* Comment sauvegarder les données en cas de crash ? 
 
 # 4.	Choix des solutions logicielles
 
@@ -41,7 +41,15 @@ Le choix de Postfix plutôt que Exim est notamment motivé pour des raisons de s
 Autres alternatives à Dovecot : Courier IMAP ou Cyrus IMAP. Ceux-ci sont les 2 principaux concurrents à Dovecot mais ne représente qu’une petite part de marché dans un secteur ou Dovecot est en position de presque monopole. Pour des questions d’interopérabilité et de facilité d’utilisation, Dovecort reste la meilleure solution de serveur mail
 
 Pour le choix des clients de messageries, il existe de nombreuses alternatives. Les choix entre ces alternatives sont plus motivés par préférences quand à l’interface utilisateur que pour des raisons de performances ou de sécurité. Outlook étant un client simple et reconnu. Son choix parait être judicieux.
-
+##Tableau de comparaison entre Postfix, Exim et Sendmail 
+|Caractéristique | Postfix | Sendmail | Exim |
+| -------------- | ------ | ----- |
+| Support | Cross-platform | Cross-platform | Linux |
+| Architecture logiciel | Basé sur les thread et les processus | Basé sur les évènements |
+| Documentation | Très complète, facile d'accès et traduite en français (ce qui facilite le travail) | Document assez complète traduite en anglais |
+| Utilisation | Conçu pour les serveurs web | Conçu pour les serveurs web et proxy |
+| Gestion des contenus | Gère les contenus statiques et dynamiques | Ne peut pas traiter les contenus dynamique de manière native |
+| Performances | Logiciel sûr et fiable pour les entreprise. Assez performant et rapide pour les sites web à faible trafic | Logiciel léger et rapide pour des sites web à gros trafic. Capable de gérer des connexions simultanées grâce à sont architecture événementielle asynchrone |
 
 # 5.	Synthèse de la solution finale et de son architecture : Description de l'ensemble et identification des éléments importants de la configuration.
 

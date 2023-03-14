@@ -6,7 +6,7 @@
 
 # 2.	Identification des besoins techniques découlant de l'étape précédente
 *	Un serveur de messagerie pour gérer les adresses mail des employés et les adresses mail génériques qui fonctionne avec les protocoles IMAP et STMP
-*	Une infrastructure pour permettre aux employés d'accéder à leur mail depuis les postes de l'entreprise, ainsi qu'en déplacement ou à domicile (par exemple, un serveur de messagerie accessible via Internet), d’où le protocole IMAP et non le protocole POP3
+*	Une infrastructure pour permettre aux employés d'accéder à leur mail depuis les postes de l'entreprise, ainsi qu'en déplacement ou à domicile (par exemple, un serveur de messagerie accessible via Internet), d’où le protocole IMAP et le protocole POP3
 *	Des sauvegardes régulières des données pour garantir la disponibilité et la récupération des e-mails en cas de panne ou de perte de données
 *	Pour mettre en place des adresses mail sous le format [nom.prenom@woodytoys.be](mailto:nom.prenom@woodytoys.be) il faut en plus du serveur messagerie, mettre en place un annuaire LDAP.  qui permettra de centraliser les informations d'identification et de simplifier la gestion des utilisateurs.
 
@@ -46,7 +46,7 @@ Pour le choix des clients de messageries, il existe de nombreuses alternatives. 
 | -------------- | ------ | ----- | ------ |
 | Support | Cross-platform | Cross-platform | Linux |
 | Greylisting| oui | oui | oui |
-| DMARC| optionnel | optionnel| optionel |
+| DMARC| optionnel | optionnel| optionnel |
 | Spamtraps | oui | oui |oui|
 | anti-spam | ajouts externes| paramètres + SpamAssassin |paramètres + SpamAssassin |
 

@@ -59,11 +59,11 @@ Pour le choix des clients de messageries, il existe de nombreuses alternatives. 
 # 5.	Synthèse de la solution finale et de son architecture : Description de l'ensemble et identification des éléments importants de la configuration.
 
 ## En conclusion, pour mettre en place un service mail de A à Z il faut :
-1.	Ensuite, installer un serveur mail sur un serveur dédié ou sur une machine virtuelle. Et dans ce cas Postfix. Pour l'envoi de mails et Dovecot pour la gestion des boîtes aux lettres. Ces deux logiciels sont largement utilisés et sont open source.
+1.	D'abord, installer un serveur mail sur le cloud dans des conteneurs. Et dans ce cas Postfix. Pour l'envoi de mails et Dovecot pour la gestion des boîtes aux lettres. Ces deux logiciels sont largement utilisés et sont open source.
 2.	Une fois Postfix et Dovecot installé , configurer en fonction des besoins . Pour Postfix, les paramètres de base, tels que le nom de domaine, les restrictions d'envoi, les paramètres de sécurité, etc. Pour Dovecot,  les paramètres de stockage, les restrictions d'accès, les protocoles à utiliser, etc.
 3.	Après avoir configuré Postfix et Dovecot, créer des comptes de messagerie pour les employés de WoodyToys en utilisant le format nom.prenom@woodytoys.be. Ensuite, créer une boîte mail pour chaque compte d'utilisateur en utilisant Dovecot. Egalement configurer les adresses mail génériques, comme contact@woodytoys.be et b2b@woodytoys.be.
 4.	Une fois les comptes de messagerie configuré, configurer un client mail sur les ordinateurs des employés. Dans notre cas Microsoft Outlook. 
-5.	Mise en place d'un système de sauvegarde régulière des serveurs mail et des boîtes mail des utilisateurs pour éviter de perdre des informations en cas de problèmes.
+5.	Enfin, mettre en place d'un système de sauvegarde régulière avec OfflineIMAP, des serveurs mail et des boîtes mail des utilisateurs pour éviter de perdre des informations en cas de problèmes.
 # 6.	Sources.
 *	https://medium.com/swlh/setting-your-own-mail-server-in-10-steps-56bcf9b88c7d consulté pour la dernière fois le 6/3/2023
 *	https://geekflare.com/self-hosted-email-server/ consulté pour la dernière fois le 6/3/2023

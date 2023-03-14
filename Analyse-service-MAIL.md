@@ -51,13 +51,12 @@ Pour le choix des clients de messageries, il existe de nombreuses alternatives. 
 | anti-spam | ajouts externes| paramètres + SpamAssassin |paramètres + SpamAssassin |
 
 ### Tableau de comparaison entre Dovecot, Courier Mail Server et Cyrus
-|Caractéristique | Postfix | Sendmail | Exim |
+|Caractéristique | Cyrus | Courier Mail Server | Dovecot |
 | -------------- | ------ | ----- | ------ |
-|  | Cross-platform | Cross-platform | Linux |
-| Greylisting| oui | oui | oui |
-| DMARC| optionnel | optionnel| optionel |
-| Spamtraps | oui | oui |oui|
-| anti-spam | ajouts externes| paramètres + SpamAssassin |paramètres + SpamAssassin |
+| Documentation | complète | normal | normal |
+| accessibilité| gratuit + open source | gratuit + open source| gratuit + open source |
+| efficacité| rapide et efficace| / | moderne |
+| sécurité | sécurisé | / |très sécurisé|
 
 # 5.	Synthèse de la solution finale et de son architecture : Description de l'ensemble et identification des éléments importants de la configuration.
 

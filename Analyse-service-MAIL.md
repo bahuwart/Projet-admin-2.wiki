@@ -19,34 +19,11 @@
 
 # 4.	Choix des solutions logicielles
 
-utilisation d'une solution Open Source telle que Postfix pour la gestion du serveur de messagerie et la communication entre les serveurs (MTA) et Dovecot pour la gestion des boîtes mail. Pour l'accès aux e-mails, il serait possible d'utiliser un client de messagerie classique comme Outlook.
+Suite à la demande du client, il nous faut un logiciel de gestion complète des protocoles SMTP et POP/IMAP.
 
-Dovecot et Postfix sont une bonne solution car ils possèdent des outils intégrés qui leurs permettent de facilement se configurer ensemble. https://www.dovecot.org/
+Il en existe de nombreuses mais nous avons décidé de partir sur Postfix pour gérer le protocole SMTP et Dovecot pour les protocoles POP3 et IMAP. De plus, Dovecot et Postfix sont une bonne solution car ils possèdent des outils intégrés qui leurs permettent de facilement se configurer ensemble. https://www.dovecot.org/
 
-L'utilisation de ces logiciels Open Source permettrait à WoodyToys de bénéficier d'une solution gratuite et adaptable à leurs besoins spécifiques.
-
-En utilisant des logiciels Open Source, WoodyToys peut également avoir un plus grand contrôle sur les données de l'entreprise, car ils ne sont pas stockés sur des serveurs tiers comme c'est le cas avec Google Workspace. Cela peut être important pour garantir la confidentialité et la sécurité.
-
-Pour ce qui est de la sauvegarde des données. Une façon simple est d'utiliser un logiciel de sauvegarde comme OfflineIMAP qui permet la récupération des données. Ce logiciel peut-être configuré sur le cloud avec Docker pour garantir son isolement et ainsi amélioré sa sécurité.
-
-Enfin, l'utilisation de clients de messagerie classiques permettrait aux employés de WoodyToys de consulter et d'envoyer des e-mails à partir de leur poste de travail, ainsi que de n'importe quel autre appareil avec une connexion Internet, sans avoir besoin de transférer les données sur les serveurs de Google si une solution comme Google Workspace était utilisée.
-
-En résumé, l'utilisation de logiciels Open Source tels que Postfix et Dovecot, ainsi que des clients de messagerie comme Outlook serait une solution adaptée pour WoodyToys car elle serait gratuite, adaptable, offrirait un plus grand contrôle sur les données de l'entreprise et permettrait une plus grande flexibilité dans l'accès aux e-mails.
-
-Autres alternatives à Postfix : Exim et SendMail. SendMail est une solution dépassée mais qui était très populaire par le passé. Exim est une très bonne alternative car elle est aussi facilement configurable avec Dovecot. Ces deux autres solutions sont Open sources comme Postfix. 
-Le choix de Postfix plutôt que Exim est notamment motivé pour des raisons de sécurité, en effet Postfix est réputé pour sa sécurité, ce qui est un atout crucial pour une entreprise. 
-
-Autres alternatives à Dovecot : Courier Mail Server ou Cyrus IMAP. Ceux-ci sont les 2 principaux concurrents à Dovecot mais ne représente qu’une petite part de marché dans un secteur ou Dovecot est en position de presque monopole. Pour des questions d’interopérabilité et de facilité d’utilisation, Dovecort reste la meilleure solution de serveur mail
-
-Pour le choix des clients de messageries, il existe de nombreuses alternatives. Les choix entre ces alternatives sont plus motivés par préférences quand à l’interface utilisateur que pour des raisons de performances ou de sécurité. Outlook étant un client simple et reconnu. Son choix parait être judicieux.
-### Tableau de comparaison entre Postfix, Exim et Sendmail 
-|Caractéristique | Postfix | Sendmail | Exim |
-| -------------- | ------ | ----- | ------ |
-| Support | Cross-platform | Cross-platform | Linux |
-| Greylisting| oui | oui | oui |
-| DMARC| optionnel | optionnel| optionnel |
-| Spamtraps | oui | oui |oui|
-| anti-spam | ajouts externes| paramètres + SpamAssassin |paramètres + SpamAssassin |
+D'autres alternatives à Dovecot qui aurait pu être prises sont : Courier Mail Server ou Cyrus IMAP. Ceux-ci sont les 2 principaux concurrents à Dovecot mais ne représente qu’une petite part de marché dans un secteur où Dovecot est en position de presque monopole. Pour des questions d’interopérabilité et de facilité d’utilisation, Dovecort reste la meilleure solution de serveur mail.
 
 ### Tableau de comparaison entre Dovecot, Courier Mail Server et Cyrus IMAP
 |Caractéristique | Cyrus IMAP | Courier Mail Server | Dovecot |
@@ -56,10 +33,30 @@ Pour le choix des clients de messageries, il existe de nombreuses alternatives. 
 | efficacité| rapide et efficace| / | moderne |
 | sécurité | sécurisé | / |très sécurisé|
 
+Quand à Postfix, ses autres alternatives sont Exim et SendMail. SendMail est une solution dépassée mais qui était très populaire par le passé. Exim est une très bonne alternative car elle est aussi facilement configurable avec Dovecot. Ces deux autres solutions sont Open sources comme Postfix. 
+Le choix de Postfix plutôt que Exim est notamment motivé pour des raisons de sécurité, en effet Postfix est réputé pour sa sécurité, ce qui est un atout crucial pour une entreprise. 
+
+### Tableau de comparaison entre Postfix, Exim et Sendmail 
+|Caractéristique | Postfix | Sendmail | Exim |
+| -------------- | ------ | ----- | ------ |
+| Support | Cross-platform | Cross-platform | Linux |
+| Greylisting| oui | oui | oui |
+| DMARC| optionnel | optionnel| optionnel |
+| Spamtraps | oui | oui |oui|
+| anti-spam | ajouts externes| paramètres + SpamAssassin |paramètres + SpamAssassin |
+|sécurité | très sécurisé | sécurisé | sécurisé |
+
+Pour ce qui est de la sauvegarde des données. Une façon simple est d'utiliser un logiciel de sauvegarde comme OfflineIMAP qui permet la récupération des données. Ce logiciel peut être configuré sur le cloud avec Docker pour garantir son isolement et ainsi amélioré sa sécurité.
+
+Enfin, l'utilisation de clients de messagerie classiques permettrait aux employés de WoodyToys de consulter et d'envoyer des e-mails à partir de leur poste de travail, ainsi que de n'importe quel autre appareil avec une connexion Internet.
+Pour le choix des clients de messageries, il existe de nombreuses alternatives. Les choix entre ces alternatives sont plus motivés par des préférences quand à l’interface utilisateur que pour des raisons de performances ou de sécurité. Outlook étant un client simple et reconnu. Son choix parait être judicieux, mais d'autres feraient aussi l'affaire.
+
+En résumé, l'utilisation de logiciels Open Source tels que Postfix et Dovecot, ainsi que des clients de messagerie comme Outlook serait une solution adaptée pour WoodyToys car elle serait gratuite, adaptable, offrirait un plus grand contrôle sur les données de l'entreprise et permettrait une plus grande flexibilité dans l'accès aux e-mails.
+
 # 5.	Synthèse de la solution finale et de son architecture : Description de l'ensemble et identification des éléments importants de la configuration.
 
 ## En conclusion, pour mettre en place un service mail de A à Z il faut :
-1.	D'abord, installer un serveur mail sur le cloud dans des conteneurs. Et dans ce cas Postfix. Pour l'envoi de mails et Dovecot pour la gestion des boîtes aux lettres. Ces deux logiciels sont largement utilisés et sont open source.
+1.	D'abord, installer un serveur mail sur le cloud dans des conteneurs. Et dans ce cas Postfix. Pour l'envoi de mails grâce au protocole SMTP et Dovecot pour la gestion des boîtes aux lettres avec les protocoles POP/IMAP. Ces deux logiciels sont largement utilisés et sont open source.
 2.	Une fois Postfix et Dovecot installé , configurer en fonction des besoins . Pour Postfix, les paramètres de base, tels que le nom de domaine, les restrictions d'envoi, les paramètres de sécurité, etc. Pour Dovecot,  les paramètres de stockage, les restrictions d'accès, les protocoles à utiliser, etc.
 3.	Après avoir configuré Postfix et Dovecot, créer des comptes de messagerie pour les employés de WoodyToys en utilisant le format nom.prenom@woodytoys.be. Ensuite, créer une boîte mail pour chaque compte d'utilisateur en utilisant Dovecot. Egalement configurer les adresses mail génériques, comme contact@woodytoys.be et b2b@woodytoys.be.
 4.	Une fois les comptes de messagerie configuré, configurer un client mail sur les ordinateurs des employés. Dans notre cas Microsoft Outlook. 

@@ -4,18 +4,20 @@
 
 # Explication
 ### DMZ
-Dans la DMZ se trouve les services qui peuvent être joins depuis internet. Ces services sont moins sécurisés car ils n'ont qu'un firewall entre eux et internet. Les services de la DMZ comprennent : 
-- le web vitrine
+Dans la DMZ se trouve les services qui peuvent être joins depuis internet. L'accès depuis Internet à la DMZ est occupé par un firewall pour augmenter la sécurité. 
+
+
+Les services de la DMZ comprennent : 
+- un serveur web qui sera utilisé pour le site web vitrine et le site B2B dynamique
 - le service mail
-- le web dynamique (B2B)
 - le SOA externe
 
 ### Trusted zone
 Dans la Trusted zone nous mettons les services qui peuvent être joins depuis l'intérieur mais dont les services externes ont aussi besoin.
-C'est pour cela que le SOA interne ainsi que l'intranet se trouvent dans la Trusted zone mais aussi la DB qui envoie les informations dont le web dynamique a besoin. La Trusted zone est protégée par un second firewall pour augmenter sa sécurité.
+C'est pour cela que le SOA interne ainsi que l'intranet se trouvent dans la Trusted zone mais aussi la DB qui envoie les informations dont le web dynamique a besoin. La Trusted zone est protégée par le même firewall que la DMZ.
 
 ### LAN
-Dans la LAN se trouve les postes interne de l'entreprise.
+Dans la LAN se trouve les postes interne de l'entreprise, chacun de ceux-ci se trouvent dans une VLAN différente qui possède chacune une IP différente.
 
 ### Firewall
-nous avons décidé de mettre 2 firewall pour garantir une meilleure protection des données interne de l'entreprise. Si les services internes sont directement exposés à l'internet, les requêtes des utilisateurs pourraient altérer les données cruciales.  
+Nous avons décidé de mettre qu'un seul firewall pour facilité la construction de notre réseau. Deux firewall auraient pu être mis en place pour augmenter la sécurité de notre réseau, de la DB, etc., mais il n'était pas nécessaire de faire ainsi dans le cadre de notre projet vu que nous ne faisons qu'un prototype que ne sert que de teste. 

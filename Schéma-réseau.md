@@ -1,5 +1,6 @@
 
-![schema_reseau](https://user-images.githubusercontent.com/116923453/225016192-62300104-8517-4f6e-a19c-e9794e030cdb.png)
+![architecture](https://user-images.githubusercontent.com/71373280/226675749-c27bde2f-dc1d-4c52-a1b7-dcbcf9b57f7c.png)
+
 
 # Explication
 ### DMZ

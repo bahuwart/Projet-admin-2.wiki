@@ -31,6 +31,13 @@ Suite à cette réponse, j'ai directement été faire des recherches plus approf
           de trafic (ce qui ne nous est pas utile pour notre projet de B2B). Ce logiciel peut tourner sur plusieurs OS, ce qui le rend fortement accessible. Très peut connu à l'époque, il a été traduit en anglais 
           (logiciel d'origine russe) afin que celui-ci puisse être utile de tous.
 
+* Apache Tomcat, tout comme les deux autres logiciels présenté précédemment, est un logiciel open source qui est une alternative Java à PHP, ce qui ne nous arrange pas pour notre projet car celui-ci doit utiliser du PHP pour le site B2B. Le fait que ce logiciel ne soit que très peu utilisé (moins d'1% des sites web l'utilise) nous fait penser que ce ne serait pas une bonne solution pour le choix de notre serveur web.
+
+* Caddy est un nouveau framework qui commence à monter dans l'échelle des serveurs web open source. Il est considéré comme un serveur web de type NGINX mais en plus simplifié. L'HTTPS est activé par défaut, il n'a aucune dépendance, il peut tourner sur plusieurs OS dont Linux et Windows et est multiplateforme. Un des problème de ce serveur web concernant notre projet est qu'il utilise le langage de programmation "Golang", qui est un langage compilé inspiré de C et Pascal.
+
+
+Au vue des quatre serveurs web présentés, deux ressortent du lot et pourraient être utilisés pour notre projet : Apache et NGINX. 
+
 ## Tableau de comparaison des deux logiciels 
 |Caractéristique | Apache | NGINX |
 | -------------- | ------ | ----- |
@@ -59,12 +66,18 @@ solution à nos problèmes.
 Le choix du logiciel de base de données quant à lui à déjà été décidé comme susmentionné. Nous utiliserons donc MySQL.
 
 # Sources
-* https://fr.wikipedia.org/wiki/Apache_HTTP_Server consulté le 5 mars 2023
+* Wikipédia, [Apache HTTP Server](https://fr.wikipedia.org/wiki/Apache_HTTP_Server). Consulté le 5 mars 2023
 
-* https://fr.wikipedia.org/wiki/NGINX consulté le 5 mars 2023
+* Wikipédia, [NGINX](https://fr.wikipedia.org/wiki/NGINX). Consulté le 5 mars 2023
 
-* https://www.mysql.com/fr/ consulté le 6 mars 2023
+* MySQL, [MySQL](https://www.mysql.com/fr/). Consulté le 6 mars 2023
 
-* https://www.ionos.fr/digitalguide/serveur/know-how/nginx-vs-apache/#:~:text=Les%20serveurs%20Web%20open%20source,traitement%20basé%20sur%20les%20évènements consulté le 7 mars 2023
+* Kinsta, [Qu'est-ce que MySQL ?](https://kinsta.com/fr/base-de-connaissances/qu-est-ce-que-mysql/). Consulté le 7 mars 2023
 
-* https://chat.openai.com/chat consulté le 5 mars 2023
+* Digital Guide IONOS, [Apache vs NGINX](https://www.ionos.fr/digitalguide/serveur/know-how/nginx-vs-apache/#:~:text=Les%20serveurs%20Web%20open%20source,traitement%20basé%20sur%20les%20évènements). Consulté le 7 mars 2023
+
+* OpenAi, [ChatGPT](https://chat.openai.com/chat). Consulté le 5 mars 2023
+
+* ZDNet, [5 serveurs web open source](https://www.zdnet.fr/guide-achat/quels-sont-les-serveurs-web-open-source-39840852.htm). Consulté le 19 mars 2023
+
+* Geekflare, [6 Serveurs Web Open Source pour les petits et grands sites](https://geekflare.com/fr/open-source-web-servers/). Consulté le 19 mars 2023

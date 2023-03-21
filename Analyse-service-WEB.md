@@ -1,3 +1,5 @@
+
+***
 # Besoins techniques
 Le client est une entreprise qui fait la vente de jouets en bois, créés artisanalement, à des revendeurs tel que des magasins de jouets. Pour la partie web, le client aurait besoins de trois 
 sites différents: 
@@ -81,3 +83,8 @@ Le choix du logiciel de base de données quant à lui à déjà été décidé c
 * ZDNet, [5 serveurs web open source](https://www.zdnet.fr/guide-achat/quels-sont-les-serveurs-web-open-source-39840852.htm). Consulté le 19 mars 2023
 
 * Geekflare, [6 Serveurs Web Open Source pour les petits et grands sites](https://geekflare.com/fr/open-source-web-servers/). Consulté le 19 mars 2023
+
+
+***
+
+GONZALEZ Shayann 2TL2

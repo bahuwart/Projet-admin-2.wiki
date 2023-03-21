@@ -25,20 +25,20 @@ OpenAi m'a alors conseillé de me diriger soit vers Apache soit vers NGINX en ce
 Suite à cette réponse, j'ai directement été faire des recherches plus approfondies.
 
 ### Serveur web:
-* Apache est un logiciel de serveur web open-source (donc gratuit) qui est l'un des plus utilisé. Ce logiciel est sujet à de nombreuses mises à jour régulières, ce qui lui permette d'être toujours sur 
+* **Apache** est un logiciel de serveur web open-source (donc gratuit) qui est l'un des plus utilisé. Ce logiciel est sujet à de nombreuses mises à jour régulières, ce qui lui permette d'être toujours sur 
           le devant de la scène. Connus pour sa modularité et sa facilité d'utilisation, il permet de pouvoir ajouter des fonctionnalités supplémentaires. Etant fortement utilisé, sa documentation est donc 
           très complète et il n'est donc pas difficile de trouver des exemples d'utilisation.
 
-* NGINX est lui aussi un logiciel de serveur web (ainsi qu'un proxy inverse) open-source fortement utilisé. Ce logiciel, contrairement à Apache, est plus utilisé pour gérer des performance plus élevées et une plus grande quantité 
+* **NGINX** est lui aussi un logiciel de serveur web (ainsi qu'un proxy inverse) open-source fortement utilisé. Ce logiciel, contrairement à Apache, est plus utilisé pour gérer des performance plus élevées et une plus grande quantité 
           de trafic (ce qui ne nous est pas utile pour notre projet de B2B). Ce logiciel peut tourner sur plusieurs OS, ce qui le rend fortement accessible. Très peut connu à l'époque, il a été traduit en anglais 
           (logiciel d'origine russe) afin que celui-ci puisse être utile de tous.
 
-* Apache Tomcat, tout comme les deux autres logiciels présenté précédemment, est un logiciel open source qui est une alternative Java à PHP, ce qui ne nous arrange pas pour notre projet car celui-ci doit utiliser du PHP pour le site B2B. Le fait que ce logiciel ne soit que très peu utilisé (moins d'1% des sites web l'utilise) nous fait penser que ce ne serait pas une bonne solution pour le choix de notre serveur web.
+* **Apache** Tomcat, tout comme les deux autres logiciels présenté précédemment, est un logiciel open source qui est une alternative Java à PHP, ce qui ne nous arrange pas pour notre projet car celui-ci doit utiliser du PHP pour le site B2B. Le fait que ce logiciel ne soit que très peu utilisé (moins d'1% des sites web l'utilise) nous fait penser que ce ne serait pas une bonne solution pour le choix de notre serveur web.
 
-* Caddy est un nouveau framework qui commence à monter dans l'échelle des serveurs web open source. Il est considéré comme un serveur web de type NGINX mais en plus simplifié. L'HTTPS est activé par défaut, il n'a aucune dépendance, il peut tourner sur plusieurs OS dont Linux et Windows et est multiplateforme. Un des problème de ce serveur web concernant notre projet est qu'il utilise le langage de programmation "Golang", qui est un langage compilé inspiré de C et Pascal.
+* **Caddy** est un nouveau framework qui commence à monter dans l'échelle des serveurs web open source. Il est considéré comme un serveur web de type NGINX mais en plus simplifié. L'HTTPS est activé par défaut, il n'a aucune dépendance, il peut tourner sur plusieurs OS dont Linux et Windows et est multiplateforme. Un des problème de ce serveur web concernant notre projet est qu'il utilise le langage de programmation "Golang", qui est un langage compilé inspiré de C et Pascal.
 
 
-Au vue des quatre serveurs web présentés, deux ressortent du lot et pourraient être utilisés pour notre projet : Apache et NGINX. 
+Au vue des quatre serveurs web présentés, deux ressortent du lot et pourraient être utilisés pour notre projet : **Apache** et **NGINX**. 
 
 ## Tableau de comparaison des deux logiciels 
 |Caractéristique | Apache | NGINX |

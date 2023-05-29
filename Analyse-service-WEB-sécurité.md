@@ -76,9 +76,71 @@ sudo systemctl reload apache2
 sudo certbot --apache
 ```
 
-Cette commande générera également d'autres questions afin de vérifier les domaines pour lesquels on fait la demande de certificat et la redirection automatique de **HTTP** vers **HTTPS**.
+***
 
-Pour en savoir un peu plus sur la mise en place de **HTTPS** n'hésitez pas à aller consulter le site [Wiki ubuntu-fr](https://doc.ubuntu-fr.org/tutoriel/securiser_apache2_avec_ssl).
+Une fois fait, il vous faut maintenant aller dans le fichier de configuration de votre hôte. Par exemple "/etc/apache2/sites-available/example.com.conf".
+
+- Ce fichier pourrait ressembler à ceci : 
+
+```code 
+<VirtualHost *:80>
+    ServerName example.com
+    ServerAlias www.example.com
+    ServerAdmin webmaster@example.com
+    DocumentRoot /srv/web/example.com/www
+	<Directory /srv/web/example.com/www>
+		Options -Indexes +FollowSymLinks +MultiViews
+		AllowOverride none
+		Require all granted
+	</Directory>
+	ErrorLog /var/log/apache2/error.example.com.log
+	CustomLog /var/log/apache2/access.example.com.log combined
+</VirtualHost>
+```
+
+- Dans le cas du fichier ci-dessus, modifier le de la sorte à y ajouter un "VirtualHost" sur le port **443** (port standard pour le HTTPS) : 
+
+```code
+<VirtualHost *:80>
+    ServerName example.com
+    ServerAlias www.example.com
+    ServerAdmin webmaster@example.com
+    # Redirection 301  vers le site en HTTPS
+    Redirect permanent / https://example.com/
+</VirtualHost>
+ 
+<VirtualHost *:443>
+    ServerName example.com
+    ServerAlias www.example.com
+    ServerAdmin webmaster@example.com
+    DocumentRoot /srv/web/example.com/www
+	<Directory /srv/web/example.com/www>
+		Options -Indexes +FollowSymLinks +MultiViews
+		AllowOverride none
+		Require all granted
+	</Directory>
+ 
+       # directives obligatoires pour TLS
+      	SSLEngine on
+	SSLCertificateFile    /etc/letsencrypt/live/example.com/fullchain.pem
+	SSLCertificateKeyFile   /etc/letsencrypt/live/example.com/privkey.pem
+ 
+	Header always set Strict-Transport-Security "max-age=15768000"
+ 
+	ErrorLog /var/log/apache2/error.example.com.log
+	CustomLog /var/log/apache2/access.example.com.log combined
+</VirtualHost>
+```
+
+- Après avoir fait cela, il vous suffit d'enregistrer le fichier et de recharger la configuration d'Apache à l'aide de cette commande : 
+
+```code 
+sudo systemctl reload apache2
+```
+
+Après avoir suivi tout ça, votre site Internet devrait maintenant être accessible en **HTTPS**.
+
+Pour plus de précision sur la mise en place de **HTTPS**, n'hésitez pas à aller consulter le site [Wiki ubuntu-fr](https://doc.ubuntu-fr.org/tutoriel/securiser_apache2_avec_ssl).
 
 
 

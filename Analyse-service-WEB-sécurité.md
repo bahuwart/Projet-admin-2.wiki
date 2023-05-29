@@ -4,7 +4,7 @@ La sécurité des services web est extrêmement importante dans notre monde conn
 
 Cette analyse va vous permettre de mieux comprendre en profondeur les éléments à sécuriser, pourquoi les sécuriser et comment le faire.
 
-# Deux points important à protéger
+# Deux points importants à protéger
 
 * _**Les données des utilisateurs**_ : Ces informations sont d'une grande importance car elles pourraient être utilisées à des fins nuisibles pour l'utilisateur 
   à qui ces informations auraient été prises. Les données utilisateurs peuvent être composé de l'adresse de l'utilisateur, son numéro de téléphone, les 
@@ -38,9 +38,13 @@ Cette analyse va vous permettre de mieux comprendre en profondeur les éléments
 
 > Le Proxy aura un rôle protecteur duc côté client car il filtrera le trafic entrant et bloquera les paquets malveillants avant qu'ils n'arrivent vers le serveur. Il peut aussi réduire la bande passante afin de limiter le débit de demande. 
 
-> Le Reverse Proxy, lui, se trouvera juste avant le serveur web et jouera un rôle protecteur du côté serveur. Il peut agir comme un bouclier en filtrant le trafic entrant, en identifiant les demandes malveillantes et en bloquant les attaques.
+> Le Reverse Proxy, lui, se trouvera juste avant le serveur web et jouera donc un rôle protecteur du côté serveur. Il peut agir comme un bouclier en filtrant le trafic entrant, en identifiant les demandes malveillantes et en bloquant les attaques.
 
-* **_Contre l'injection SQL_** : 
+* **_Contre l'injection SQL_** : Pour pouvoir se prémunir d'une injection SQL, la création de comptes utilisateurs à accès limité peut être une bonne solution. Le fait de donner uniquement les privilèges nécessaires réduit la taille de la surface d'attaque potentielle et réduit par conséquent l'exploitation des failles de sécurité. L'utilisation de requêtes préparées est une autre solution populaire contre l'injection SQL. L'idée est de préparer des requêtes avec des espaces qui seront réservés pour les valeurs insérées par les utilisateurs, valeurs qui seront considérées comme des simple données et non comme du code SQL. Ainsi, même si les utilisateurs fournissent des valeurs malveillantes, elles ne seront pas considérées comme étant du code SQL exécutable.
+
+* **_Contre le "Brute Force"_** : Encourager les utilisateurs à utiliser des mots de passe fort composés d'un nombre de caractères minimum, de caractères spéciaux, de chiffre, etc., est une bonne manière de se prémunir contre le _"Brute Force"_. Plus fort et complexe sera le mot de passe, plus long sera le temps pour le _"Brute Force"_. 
+
+* **_Contre le "Cross-Site Scripting" (XXS)_** : Un des pratiques les plus simple à mettre en œuvre pour se prémunir contre ce genre d'attaque est de tout simplement tenir à jour les logiciels utilisés pour le site web. Le fait de tenir à jour les bibliothèques, les Frameworks et les composants dans le code permet de bénéficier des correctifs de sécurité les plus récents. S'assurer que les développeur du site adoptes des bonnes pratiques de programmation est une autre solution au _"Cross-Site Scripting"_. Le fait de savoir comment bien sécuriser son code et de vérifier le type de chaque donnée transmis par l'utilisateur permet de limiter l'étendue de possibilité qu'un pirate pourrait utilisé pour attaquer le site web. 
 
 
 
@@ -53,3 +57,4 @@ Cette analyse va vous permettre de mieux comprendre en profondeur les éléments
 * [DDoS](https://www.akamai.com/fr/glossary/what-is-ddos)
 * [Brute Force](https://www.kaspersky.fr/resource-center/definitions/brute-force-attack)
 * [Cross-Site Scripting](https://www.kaspersky.fr/resource-center/definitions/what-is-a-cross-site-scripting-attack)
+* [Synthèse sécurité Web](https://moodle.ephec.be/mod/book/view.php?id=335557&chapterid=76392)

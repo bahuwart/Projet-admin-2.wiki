@@ -1,1 +1,55 @@
-a
+# Introduction
+
+La sécurité des services web est extrêmement importante dans notre monde connecté due à l'évolution très rapide des technologies et à l'amélioration permanente des cyber-attaqueurs dans leur domaine. Il est donc essentiel de prendre des mesures solides pour pouvoir protéger les données sensibles, la confidentialité et la disponibilité des informations stockées. 
+
+Cette analyse va vous permettre de mieux comprendre en profondeur les éléments à sécuriser, pourquoi les sécuriser et comment le faire.
+
+# Deux points important à protéger
+
+* _**Les données des utilisateurs**_ : Ces informations sont d'une grande importance car elles pourraient être utilisées à des fins nuisibles pour l'utilisateur 
+  à qui ces informations auraient été prises. Les données utilisateurs peuvent être composé de l'adresse de l'utilisateur, son numéro de téléphone, les 
+  potentielles autres adresses mails, les informations financières, etc.
+
+* _**La base de données en général**_ : La sécurité de la base de données est hyper importante pour protéger les données qui y sont stockées. Outre le fait 
+  qu'elle contienne les information utilisateur, la base de données contient également énormément d'information concernant la boite ou l'entreprise à qui 
+  elle appartient ce qui pourrait être critique pour celle-ci. 
+
+# Quels sont les menaces les plus susceptibles d'arriver ?
+
+* **_Les attaques par déni de service distribué (DDoS)_** : Cette attaque vise à submerger le serveur web en saturant sa bande passante ou en épuisant ses ressources. Cela rend donc le service indisponible pour les utilisateurs ou administrateurs. 
+
+  Pour plus d'informations, n'hésitez pas à consulter le site [Akamai](https://www.akamai.com/fr/glossary/what-is-ddos).
+
+* **_L'injection SQL_** : Les attaques d'injection SQL exploitent les failles de sécurité en rapport ave la base de données. Lors de l'attaque, le pirate informatique insère un fragment de requête SQL dans une requête en cours. Cette attaque permet au pirate d'accéder à la base de données et de pouvoir en modifier son contenu.
+ 
+  Pour plus d'informations, n'hésitez pas à consulter le site [Oracle](https://www.oracle.com/fr/security/injection-sql-attaque.html#:~:text=L%27injection%20SQL%20est%20une,à%20la%20base%20de%20données.).
+
+* **_Le "Brute Force"_** : Cette attaque consiste à tenter de deviner les identifiants de connexion en essayent différentes combinaisons de noms d'utilisateur et de mots de passe. Les pirates utilisent des programmes automatisés pour pouvoir tester de multiples combinaisons afin de pouvoir trouver le lots gagnant. Si l'utilisateur possède un mot de passe faible ou non sécurisé, il sera d'autant plus facile de le trouver.
+
+  Pour plus d'informations, n'hésitez pas à consulter le site [Kaspersky](https://www.kaspersky.fr/resource-center/definitions/brute-force-attack).
+
+* **_Le "Cross-Site Scripting" (XXS)_** : Les attaques XXS consistent à insérer du code malveillant dans des sites Web. Les pirates informatiques injectent un script malveillant dans le contenu d'un site Web ciblé, ce script sera ensuite affiché par le navigateur de la victime. Le problème est que le navigateur na peut pas distinguer les balises du pirates donc il les exécute toutes sans savoir les quelles sont malveillantes.
+
+  Pour plus d'informations, n'hésitez pas à consulter le site [Kaspersky](https://www.kaspersky.fr/resource-center/definitions/what-is-a-cross-site-scripting-attack).
+
+# Les moyens de défense contre ces menaces
+
+* **_Contre les attaques par déni de service distribué (DDoS)_** : Afin d'anticiper ce type d'attaque il est important de mettre en place des pares feu ainsi que des répartiteurs de charge (Load Balancing) qui peuvent contribuer à absorber certaines attaques DDoS. La pose d'un Proxy et d'un Reverse Proxy peuvent être également utile pour se prémunir contre les attaques DDoS. L'idée est de globalement limiter de nombre de requêtes venant d'une même adresse IP et de faire un gros tri avant d'arriver sur les serveurs web.
+
+> Le Proxy aura un rôle protecteur duc côté client car il filtrera le trafic entrant et bloquera les paquets malveillants avant qu'ils n'arrivent vers le serveur. Il peut aussi réduire la bande passante afin de limiter le débit de demande. 
+
+> Le Reverse Proxy, lui, se trouvera juste avant le serveur web et jouera un rôle protecteur du côté serveur. Il peut agir comme un bouclier en filtrant le trafic entrant, en identifiant les demandes malveillantes et en bloquant les attaques.
+
+* **_Contre l'injection SQL_** : 
+
+
+
+
+
+
+# Source
+
+* [Injection SQL](https://www.oracle.com/fr/security/injection-sql-attaque.html#:~:text=L%27injection%20SQL%20est%20une,à%20la%20base%20de%20données)
+* [DDoS](https://www.akamai.com/fr/glossary/what-is-ddos)
+* [Brute Force](https://www.kaspersky.fr/resource-center/definitions/brute-force-attack)
+* [Cross-Site Scripting](https://www.kaspersky.fr/resource-center/definitions/what-is-a-cross-site-scripting-attack)

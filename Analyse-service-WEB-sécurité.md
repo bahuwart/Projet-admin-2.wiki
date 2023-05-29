@@ -154,3 +154,7 @@ Pour plus de précision sur la mise en place de **HTTPS**, n'hésitez pas à all
 * Kaspersky, [Qu’est-ce qu’une attaque XSS (Cross-Site Scripting) ?](https://www.kaspersky.fr/resource-center/definitions/what-is-a-cross-site-scripting-attack) Consulté le 29 mai 2023
 * Moodle, [Web : Déploiement et sécurisation.](https://moodle.ephec.be/mod/book/view.php?id=335557&chapterid=76392) Consulté le 29 mai 2023
 * Wiki ubuntu-fr, [Utiliser HTTPS avec Apache2.](https://doc.ubuntu-fr.org/tutoriel/securiser_apache2_avec_ssl) Consulté le 29 mai 2023
+
+***
+
+GONZALEZ Shayann 2TL2

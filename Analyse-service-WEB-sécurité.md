@@ -47,14 +47,48 @@ Cette analyse va vous permettre de mieux comprendre en profondeur les éléments
 * **_Contre le "Cross-Site Scripting" (XXS)_** : Un des pratiques les plus simple à mettre en œuvre pour se prémunir contre ce genre d'attaque est de tout simplement tenir à jour les logiciels utilisés pour le site web. Le fait de tenir à jour les bibliothèques, les Frameworks et les composants dans le code permet de bénéficier des correctifs de sécurité les plus récents. S'assurer que les développeur du site adoptes des bonnes pratiques de programmation est une autre solution au _"Cross-Site Scripting"_. Le fait de savoir comment bien sécuriser son code et de vérifier le type de chaque donnée transmis par l'utilisateur permet de limiter l'étendue de possibilité qu'un pirate pourrait utilisé pour attaquer le site web. 
 
 
+# Mise en place des contre-mesures
+
+## HTTPS
+
+La sécurisation du service web passe premièrement par la mise en place du **HTTPS** qui permet de chiffrer les communications entre un client et le serveur grâce à l'acquisition d'un certificat **TLS/SSL**, certificat qui sera généré automatiquement grâce au module **certbot**. 
+
+Voici comment mettre en place **HTTPS** dans un serveur web : 
+ 
+1. Activation du module ssl grâce 
+```code 
+sudo a2enmod ssl
+```
+
+2. Recharger le configuration d'Apache2
+```code
+sudo systemctl reload apache2
+```
+
+3. Installation de **certbot** 
+```code 
+ sudo apt update
+ sudo apt install certbot
+```
+
+4. Génération des certificats
+```code
+sudo certbot --apache
+```
+
+Cette commande générera également d'autres questions afin de vérifier les domaines pour lesquels on fait la demande de certificat et la redirection automatique de **HTTP** vers **HTTPS**.
+
+Pour en savoir un peu plus sur la mise en place de **HTTPS** n'hésitez pas à aller consulter le site [Wiki ubuntu-fr](https://doc.ubuntu-fr.org/tutoriel/securiser_apache2_avec_ssl).
+
 
 
 
 
 # Source
 
-* [Injection SQL](https://www.oracle.com/fr/security/injection-sql-attaque.html#:~:text=L%27injection%20SQL%20est%20une,à%20la%20base%20de%20données)
-* [DDoS](https://www.akamai.com/fr/glossary/what-is-ddos)
-* [Brute Force](https://www.kaspersky.fr/resource-center/definitions/brute-force-attack)
-* [Cross-Site Scripting](https://www.kaspersky.fr/resource-center/definitions/what-is-a-cross-site-scripting-attack)
-* [Synthèse sécurité Web](https://moodle.ephec.be/mod/book/view.php?id=335557&chapterid=76392)
+* Oracle, [Qu’est-ce qu’une injection SQL et comment se protéger de cette attaque ?](https://www.oracle.com/fr/security/injection-sql-attaque.html#:~:text=L%27injection%20SQL%20est%20une,à%20la%20base%20de%20données) Consulté le 29 mai 2023
+* Akamai, [Qu'est-ce qu'une attaque DDoS ?](https://www.akamai.com/fr/glossary/what-is-ddos) Consulté le 29 mai 2023
+* Kaspersky, [Qu'est-ce qu'une attaque par force brute ?](https://www.kaspersky.fr/resource-center/definitions/brute-force-attack) Consulté le 29 mai 2023
+* Kaspersky, [Qu’est-ce qu’une attaque XSS (Cross-Site Scripting) ?](https://www.kaspersky.fr/resource-center/definitions/what-is-a-cross-site-scripting-attack) Consulté le 29 mai 2023
+* Moodle, [Web : Déploiement et sécurisation.](https://moodle.ephec.be/mod/book/view.php?id=335557&chapterid=76392) Consulté le 29 mai 2023
+* Wiki ubuntu-fr, [Utiliser HTTPS avec Apache2.](https://doc.ubuntu-fr.org/tutoriel/securiser_apache2_avec_ssl) Consulté le 29 mai 2023

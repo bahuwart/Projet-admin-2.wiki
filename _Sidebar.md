@@ -17,5 +17,10 @@
 
 ## Déploiement
 
-
-
+* [Hébergement]()
+* [DNS interne]()
+* [DNS externe]()
+* [Web interne]()
+* [Web publique]()
+* [Mail interne]()
+* [Mail publique]()

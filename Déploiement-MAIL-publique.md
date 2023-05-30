@@ -135,6 +135,8 @@ docker run -d -p 587:587 -p 465:465 -p 143:143 -p 110:110 --name mail_publique m
 
 ***
 
+# Tester votre serveur mail 
+
 Notre serveur mail accessible est maintenant créé, il nous reste plus qu'à tester si tout fonctionne correctement. Pour cela, nous allons opter pour la même technique que pour le mail interne, nous allons devoir créer un utilisateur dans le terminal du serveur mail publique. La création se fait exactement de la même manière que pour le mail interne. 
 
 Une fois fait, il ne vous reste plus qu'à vous envoyer un mail depuis votre adresse mail personnelle vers votre nouvelle adresse mail ayant comme nom de domaine "m2-3.ephec-ti.be" pour voir si votre serveur fonctionne bien. 

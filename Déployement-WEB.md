@@ -13,7 +13,7 @@ Dans ce dossier est stocké le Dockerfile ainsi que le dossier config qui contie
 Dans le dossier config se trouve le fichier de configuration apache2.conf et les fichiers www.conf et b2b. conf qui sont après copiés dans le fichier apache2.conf lors du build du dockerfile. Ces fichier contiennent le virtual hosting par nom ainsi que la sécurité ssl.
 ![Capture d’écran 2023-05-30 231426](https://github.com/bahuwart/Projet-admin-2/assets/116923453/9e85bbd6-afdd-4d37-a620-1afd31825fba)
 > ici l'exemple de la configuration pour le host virtuel www.
-Les requêtes vers le port 80 sont redirigées vers le port 443 qui permet de sécurisé la connexion.
+Les requêtes vers le port 80 sont redirigées vers le port 443 qui permet de sécuriser la connexion.
 
 ## Sites statique et dynamique
 

@@ -23,4 +23,4 @@
 * [Web interne]()
 * [Web publique]()
 * [Mail interne](https://github.com/bahuwart/Projet-admin-2/wiki/Déploiement-MAIL)
-* [Mail publique]()
+* [Mail publique](https://github.com/bahuwart/Projet-admin-2/wiki/Déploiement-MAIL-publique)

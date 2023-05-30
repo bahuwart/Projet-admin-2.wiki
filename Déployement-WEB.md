@@ -1,0 +1,39 @@
+## Organisation des fichiers
+Le service web est organisé sous la forme d'un fichier qui appartient au dossier Projet-admin-II qui gère tout les services du projet.
+
+![Capture d’écran 2023-05-30 225148](https://github.com/bahuwart/Projet-admin-2/assets/116923453/49f68a6d-26a6-483e-bd88-b13eec62ff0d)
+
+le service est contenu dans le dossier web2 qui contient la version finale de nos fichiers de configuration.
+Dans ce dossier est stocké le Dockerfile ainsi que le dossier config qui contient la configuration du fichier apache2.conf, aussi un dossier sites qui contient le codes des 2 pages web et pour finir un dossier ssl qui contient les fichiers de configuration du https.
+
+![Capture d’écran 2023-05-30 225908](https://github.com/bahuwart/Projet-admin-2/assets/116923453/e7ec3d6b-8162-4acb-996e-ed600636dbd8)
+
+## Virtual Hosting et configuration HTTPS
+
+Dans le dossier config se trouve le fichier de configuration apache2.conf et les fichiers www.conf et b2b. conf qui sont après copiés dans le fichier apache2.conf lors du build du dockerfile. Ces fichier contiennent le virtual hosting par nom ainsi que la sécurité ssl.
+![Capture d’écran 2023-05-30 231426](https://github.com/bahuwart/Projet-admin-2/assets/116923453/9e85bbd6-afdd-4d37-a620-1afd31825fba)
+> ici l'exemple de la configuration pour le host virtuel www.
+Les requêtes vers le port 80 sont redirigées vers le port 443 qui permet de sécurisé la connexion.
+
+## Sites statique et dynamique
+
+Dans le dossier sites y figure le fichier statique appelé index.html et le fichier dynamique appelé index.php.
+Le code du fichier statique n'est pas très intéressant car il ne s'agit que de l'HTML pur.
+Par contre le fichier dynamique codé en php est plus intéressant car on y trouve une route de connexion à la base de donnée qui demande pour s'y connecter l'adresse ip de cette db qui est un conteneur docker qui tourne en local ainsi que son nom, son mot de passe et finalement le nom de l'utilisateur qui souhaite s'y connecter.
+![Capture d’écran 2023-05-30 232655](https://github.com/bahuwart/Projet-admin-2/assets/116923453/ac51afcf-44c4-4997-a65e-b82fccb19e25)
+
+## Certificats SSL
+
+Le dossier SSL quand à lui ne contient que les fichiers nécessaire à la configuration HTTPS qui seront ajouté au conteneur docker lors de son lancement. Ces fichiers sont des certificats zeroSSl. 
+
+![Capture d’écran 2023-05-30 233905](https://github.com/bahuwart/Projet-admin-2/assets/116923453/d3bb73da-3db7-4d87-9781-ee41d1855676)
+
+## Dockerfile
+
+Enfin, dans le Dockerfile est d'abord installé à partir de l'image php-apache les logiciels pour le fonctionnement de base de donnée Mysql.
+Ensuite sont créés des fichiers de logs pour les 2 sites web.
+Après les certificats de sécurité SSL sont copier dans le conteneur ainsi que les fichiers de configurations pour les 2 sites web.
+Enfin les fichiers de configuration sont activés et le serveur web apache est démarré.
+Bien évidemment il ne faut pas oublier d'ouvrir les ports 80 et 443
+
+![Capture d’écran 2023-05-30 234503](https://github.com/bahuwart/Projet-admin-2/assets/116923453/c5ac3730-54a2-49e6-b553-f3216320644c)

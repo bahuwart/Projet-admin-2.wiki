@@ -22,5 +22,5 @@
 * [DNS externe]()
 * [Web interne]()
 * [Web publique]()
-* [Mail interne](https://github.com/bahuwart/Projet-admin-2/wiki/Déploiement-MAIL)
+* [Mail interne](https://github.com/bahuwart/Projet-admin-2/wiki/Déploiement-MAIL-interne)
 * [Mail publique](https://github.com/bahuwart/Projet-admin-2/wiki/Déploiement-MAIL-publique)

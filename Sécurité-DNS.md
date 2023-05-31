@@ -67,3 +67,13 @@ zone "m2-3.ephec-ti.be" {
  notify yes;
 };
 ```
+
+## Bibliographie : 
+
+- [[1] : Serveur dédié : mettre en place DNSSEC pour sécuriser les DNS du domaine](https://www.skyminds.net/serveur-dedie-mettre-en-place-dnssec/)
+- [[2] : How To Secure BIND DNS Server With DNSSec Keys](https://computingforgeeks.com/secure-bind-dns-server-with-dnssec-keys/)
+- [[3] : Denial of service attack](https://en.wikipedia.org/wiki/Denial-of-service_attack)
+- [[4] : ID spoofing](https://en.wikipedia.org/wiki/Spoofing_attack)
+- [5] chatgpt : 
+   - Quels sont les attaques possibles sur un serveur dns et comment peut on s'en protéger ?
+   - Debugging 

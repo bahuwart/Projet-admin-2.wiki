@@ -1,6 +1,6 @@
 # Créer le serveur mail
 
-Le conteneur mail a été créé à partir d'une image de base "_Ubuntu_". A partir de là, les protocoles SMTP, IMAP et POP3 vont être installés à l'aide du **RUN** en précisant pour chacun avec quel service ils vont fonctionner : soit "_Postfix_", soit "_Dovecot_". Une fois installés, nous allons déterminer le chemin de ceux-ci à l'aide du **COPY** afin que nous puissions les retrouver pour tout changement nécessaire. Pour finir ce Dockerfile, la commande **CMD** va permettre de lancer les service "_Postfix_" et "_Dovecot_" avec une précision : le fait que notre conteneur soit toujours "_running_" tant qu'on ne le coupe pas.
+Le conteneur mail a été créé à partir d'une image de base "_Ubuntu_". A partir de là, les protocoles SMTP, IMAP et POP3 vont être installés à l'aide du **RUN** en précisant pour chacun avec quel service ils vont fonctionner : soit "_Postfix_", soit "_Dovecot_". Une fois installés, nous allons déterminer le chemin de ceux-ci à l'aide du **COPY** afin que nous puissions les retrouver pour tout changement nécessaire. Pour finir ce Dockerfile, la commande **CMD** va permettre de lancer les service "_Postfix_" et "_Dovecot_" avec une précision : le fait que notre conteneur soit toujours "_running_" tant qu'on ne le coupe pas grâce à la partie "tail -f /dev/null".
 
 Voici la configuration du Dockerfile: 
 ```code 
@@ -78,7 +78,7 @@ maillog_file=/var/log/postfix.log
 ```
 ***
 
-Une fois que tous nos fichiers sont correctement configuré, il ne nous reste plus qu'à créer notre image et lancer notre conteneur. L'image "mail_interne" va être créé à partir du Dockerfile se trouvant dans le dossier dans lequel on se trouve lors de la création, et la création du conteneur va se faire à partir du nom de l'image qu'on souhaite utilisé et portera le nom qu'on lui attribuera : dans ce cas-ci "mail_interne".
+Une fois que tous nos fichiers sont correctement configurés, il ne nous reste plus qu'à créer notre image et lancer notre conteneur. L'image "mail_interne" va être créé à partir du Dockerfile se trouvant dans le dossier dans lequel on se trouve lors de la création, et la création du conteneur va se faire à partir du nom de l'image qu'on souhaite utilisé et portera le nom qu'on lui attribuera : dans ce cas-ci "mail_interne".
 
 Pour faire cela nous avons utilisé les commandes suivantes : 
 
@@ -90,7 +90,7 @@ docker run -d --name mail_interne mail_interne  //créer le conteneur et le lanc
 ***
 # Créer des utilisateurs de test
 
-Notre serveur mail est donc maintenant créé, il nous faut maintenant le tester pour voir si tout fonctionne comme prévu. Pour le tester il va falloir nous connecter à des utilisateur interne et tester d'envoyer des mails d'un interne à un autre. La première chose à faire pour faire cela est de créer les utilisateurs dans le terminal du conteneur mail. 
+Notre serveur mail est donc créé, il nous faut maintenant le tester pour voir si tout fonctionne comme prévu. Pour le tester il va falloir nous connecter à des utilisateurs internes et tester d'envoyer des mails d'un interne à un autre. La première chose à faire pour faire cela est de créer les utilisateurs dans le terminal du conteneur mail. 
 
 Voici les commandes pour nous permettre de faire cela : 
 ```code
@@ -101,7 +101,7 @@ root@ubuntu> adduser tutu  //commande faite dans le terminal pour ajouter l'util
 
 Il est important de savoir que lorsqu'on ajoute un utilisateur, il nous est demandé de choisir un mot de passe. Ce mot de passe va nous être important pour la suite, c'est pourquoi il ne faut surtout pas l'oublier. Dans le cadre d'un utilisateur de test, une pratique connue est de d'utiliser le nom de l'utilisateur comme mot de passe afin d'avoir plus facile à ne pas l'oublier.
 
-Un fois que nos utilisateur sont enregistrés dans le conteneur mail, il faut maintenant que nous créons les utilisateurs du même nom sur les machines qui vont nous servir pour faire le test d'envoie de mails. Les machines de test sont créées de la même que le serveur mail : via la création d'une image faite à partir d'un Dockerfile. 
+Un fois que nos utilisateur sont enregistrés dans le conteneur mail, il faut maintenant que nous créons les utilisateurs du même nom, et ayant le même mot de passe que ceux créés dans le terminal, sur les machines qui vont nous servir pour faire le test d'envoie de mails. Les machines de test sont créées de la même manière que le serveur mail : via la création d'une image faite à partir d'un Dockerfile. 
 
 Fichier Dockerfile pour la création d'une machine de test: 
 ```code
@@ -125,7 +125,7 @@ CMD tail -f /dev/null
 
 Comme vous pouvez l'avoir remarqué, la création de l'utilisateur a été faite directement dans le Dockerfile, cela permet donc de ne pas le créer dans le terminal du conteneur. Vous aurez aussi sûrement remarqué l'installation de "_mutt_" qui est tout simplement un client de messagerie qui nous permet d'envoyer des mails et de consulter ceux que nous aurions reçu. 
 
-Mutt possède également sont fichier de configuration. Voici de quoi il est composé : 
+Mutt possède également son fichier de configuration. Voici de quoi il est composé : 
 ```code
 set from="toto@woodytoys.interne"
 set ssl_starttls=no
@@ -141,7 +141,7 @@ set folder = "imap://toto@mail.woodytoys.interne/"
 set editor = "nano"
 ```
 
-Vous avez maintenant les fichiers nécessaire afin de pouvoir vous connecter à une boite mail d'un utilisateur. Si vous en voulez plusieurs, il vous faudra répéter cette procédure autant de fois que vous voulez d'utilisateur.
+Vous avez maintenant les fichiers nécessaires afin de pouvoir vous connecter à une boite mail d'un utilisateur. Si vous en voulez plusieurs, il vous faudra répéter cette procédure autant de fois que vous voulez des utilisateurs.
 
 Il ne vous reste plus qu'à tester d'envoyer des mails.
 
@@ -153,7 +153,7 @@ Il ne vous reste plus qu'à tester d'envoyer des mails.
  
 ![toto1](https://github.com/bahuwart/Projet-admin-2/assets/71373280/d6769efd-076a-41a1-a1ac-0aab34c7d6db)
 
-* Confection et envoie de du mail vers l'utilisateur "tutu" : 
+* Confection et envoie du mail vers l'utilisateur "tutu" : 
 
 ![toto2](https://github.com/bahuwart/Projet-admin-2/assets/71373280/5642b930-0753-4b15-8e1a-f8acc4c4e14f)
 

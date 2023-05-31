@@ -55,4 +55,6 @@ https://learn.microsoft.com/fr-fr/system-center/orchestrator/standard-activities
 
 https://learn.microsoft.com/fr-fr/microsoft-365/security/office-365-security/email-authentication-dkim-configure?view=o365-worldwide consulté la dernière fois le 21/5/2023 à 15h22
 
+https://www.zdnet.fr/actualites/spamassassin-mode-d-emploi-39171310.htm consulté la dernière fois le 31/5/2023 à 18h07
+
 Ainsi que le cours de Admin 2

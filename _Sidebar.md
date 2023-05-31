@@ -6,7 +6,7 @@
 
 ## Sécurité 
 
-* [DNS]()
+* [DNS](https://github.com/bahuwart/Projet-admin-2/wiki/S%C3%A9curit%C3%A9-DNS)
 * [Web](https://github.com/bahuwart/Projet-admin-2/wiki/Analyse-service-WEB-sécurité)
 * [Mail](https://github.com/bahuwart/Projet-admin-2/wiki/Analyse-service-MAIL-sécurité)
 

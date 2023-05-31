@@ -4,7 +4,7 @@ Notre plateforme de messagerie fonctionne grâce aux services Postfix et Dovecot
 L'ajout d'un pare-feu permet de sécurisé cette menace en filtrant les ip rentrantes. Le pare-feu est mit entre le serveur web et internet.
 
 ## Accès aux e-mails
-Lorsque des protocoles de messagerie tels que SMTP, POP3 et IMAP sont utilisés, les informations sont transmises en texte clair, ce qui peut conduire à l'interception des communications et à la lecture des données échangées. Afin de garantir la confidentialité des données, il est essentiel d'appliquer un chiffrement TLS lors des communications. Cependant, il est recommandé d'utiliser une solution de chiffrement de bout en bout, comme S/MIME ou PGP, pour assurer une protection complète des données pendant la transmission des messages.
+Lorsque des protocoles de messagerie tels que SMTP, POP3 et IMAP sont utilisés, les informations sont transmises en texte clair, ce qui peut conduire à l'interception des communications et à la lecture des données échangées. Afin de garantir la confidentialité des données, il est essentiel d'appliquer un chiffrement TLS lors des communications. Cependant, il est recommandé d'utiliser une solution de chiffrement de bout en bout, comme S/MIME, pour assurer une protection complète des données pendant la transmission des messages.
 ### Protection possible
 L'ajout de S/MIME sécurise les mails en cryptant les messages, en authentifiant les expéditeurs, en garantissant l'intégrité des messages et en protégeant contre les attaques d'interception. Cela renforce la confidentialité, l'authenticité et l'intégrité des communications.
 
@@ -29,7 +29,7 @@ L'ajout de DKIM authentifie et vérifie les e-mails, renforçant ainsi la confia
 Menaces | Probabilité | Impact | Estimation du risque | Contre-mesures
 -- | -- | -- | -- | --
 Connexion au serveur | Élevé | Élevé | Élevé | Pare-feu
-Accès aux mails | Moyenne | Moyen à élevé | Élevé | S/MIME ou PGP
+Accès aux mails | Moyenne | Moyen à élevé | Élevé | S/MIME
 Spams | Moyenne | Moyen | Moyen | une white/black-list pour trier les emails rentrant
 Stockage | Faible | Élevé | Élevé | Mise en place d'un volume docker
 Spoofing | Moyenne | Moyen | Élevé | Utilisation de SPF/DKIM

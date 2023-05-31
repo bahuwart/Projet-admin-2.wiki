@@ -56,4 +56,19 @@ Grâce au virtual hosting, on peut accéder au site en changeant sont nom.
 
 ![Capture d’écran 2023-05-31 151937](https://github.com/bahuwart/Projet-admin-2/assets/116923453/65a727ca-f939-45aa-a9a2-2af91e9564dc)
 
+## La base de donnée
+La base de donnée tourne sur un container docker indépendant dans le réseau interne. Elle est connectée au site web dynamique grâce au docker-compose.
+
+![Capture d’écran 2023-05-31 152915](https://github.com/bahuwart/Projet-admin-2/assets/116923453/db080111-37d1-4703-81fd-252b365a4254)
+
+Le dossier qui contient la base de donnée est appelé db et contient un Dockerfile et un fichier de configuration appelé setup.sql.
+le fichier Dockerfile est build à partir d'une image mysql.
+Ensuite on lance la base de donnée avec ses permissions, on y crée les variables d'environnement de la db ainsi que son mot de passe.
+Pour finir on copy le fichier setup.sql dans le containeur docker lors du lancement du conteneur. 
+
+![Capture d’écran 2023-05-31 153441](https://github.com/bahuwart/Projet-admin-2/assets/116923453/c39af1bb-091f-48b6-a0b2-717599e59883)
+
+le fichier setup.sql contient les tables, les users et les données de la base de donnée qui seront créés lors du lancement du container.
+
+![Capture d’écran 2023-05-31 153527](https://github.com/bahuwart/Projet-admin-2/assets/116923453/e6824d70-2bb0-483c-8ad8-d8ee83d3a9ff)
 

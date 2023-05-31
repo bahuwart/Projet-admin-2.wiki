@@ -6,7 +6,7 @@ Il existe 5 failles potentielles qui menacent la sécurité d'un service d'email
 4. Le stockage des emails
 5. La prévention du spoofing
 
-Nous allons voir quels sont les problèmes de ces failles et les solutions à mettre en place pour les sécurisées.
+Nous allons voir quels sont les problèmes de ces failles et les solutions à mettre en place pour les sécuriser.
 
 
 ## Connexion au serveur

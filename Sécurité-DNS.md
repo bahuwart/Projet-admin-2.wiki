@@ -35,3 +35,35 @@ En résumé, chaque option de sécurité pour le DNS présente des avantages et 
 ## Solution mis en place 
 
 La solution que nous avons choisi est le DNSSEC, qui permettra la protection la plus large pour ce service. Il y a, cependant,  des inconvénients au DNSSEC, S'il y a des modifications à faire dans le fichier de zone, il faut resigner la zone en question ce qui peut être embêtant et peux causer des problèmes et erreur. Il se peut aussi que les clés soient compromise et qu'il faille donc en recréer.
+
+
+Commande utilisé pour activer dnssec : 
+
+```
+dnssec-keygen -a RSASHA256 -b 4096 -n ZONE m2-3.ephec-ti.be
+dnssec-keygen -f KSK -a RSASHA256 -b 4096 -n ZONE m2-3.ephec-ti.be
+
+for key in `ls Km2-3.ephec-ti.be*.key`
+do
+echo "\$INCLUDE /etc/bind/$key">> forward
+done
+
+
+dnssec-signzone -A -3 $(head -c 1000 /dev/random | sha1sum | cut -b 1-16) -N INCREMENT -o m2-3.ephec-ti.be -t forward
+```
+
+puis ajouter ceci dans named.conf : 
+
+```
+options {
+    dnssec-enable yes;
+    dnssec-validation yes;
+    dnssec-lookaside auto;
+};
+
+zone "m2-3.ephec-ti.be" {
+ type master;
+ file "/etc/bind/forward.signed";
+ notify yes;
+};
+```

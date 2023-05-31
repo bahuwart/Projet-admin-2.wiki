@@ -17,10 +17,9 @@
 
 ## Déploiement
 
-* [Hébergement]()
+* [Hébergement](https://github.com/bahuwart/Projet-admin-2/wiki/H%C3%A9bergement)
 * [DNS interne]()
 * [DNS externe]()
-* [Web interne]()
-* [Web publique]()
+* [Web interne et externe](https://github.com/bahuwart/Projet-admin-2/wiki/D%C3%A9ployement-WEB)
 * [Mail interne](https://github.com/bahuwart/Projet-admin-2/wiki/Déploiement-MAIL-interne)
 * [Mail publique](https://github.com/bahuwart/Projet-admin-2/wiki/Déploiement-MAIL-publique)

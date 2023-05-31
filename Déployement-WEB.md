@@ -48,7 +48,7 @@ Ensuite, lorsque l'on est bien dans le pc1, on fait la commande **links http://b
 > le site dynamique s'affiche bien
 
 ## Tester la connexion depuis l'externe
-Pour tester la connexion externe, il suffit de taper le nom de domaine du site dans la bar de recherche du navigateur. Comme le site est protégé en https, on peut y accéder avec https.
+Pour tester la connexion externe, il suffit de taper le nom de domaine du site dans la bar de recherche du navigateur. Comme le site est protégé en https, on peut y accéder avec le protocole https.
 
 ![Capture d’écran 2023-05-31 151900](https://github.com/bahuwart/Projet-admin-2/assets/116923453/24ce0fa4-2faf-4844-9620-32f29ac7f296)
 

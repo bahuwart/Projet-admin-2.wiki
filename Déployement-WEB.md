@@ -20,6 +20,7 @@ Les requêtes vers le port 80 sont redirigées vers le port 443 qui permet de s�
 Dans le dossier sites y figures le fichier statique appelé index.html et le fichier dynamique appelé index.php.
 Le code du fichier statique n'est pas très intéressant car il ne s'agit que de l'HTML pur.
 Par contre le fichier dynamique codé en php est plus intéressant car on y trouve une route de connexion à la base de donnée, qui demande pour s'y connecter l'adresse ip de la base de donnée qui est un conteneur docker qui tourne en local ainsi que son nom, son mot de passe et finalement le nom de l'utilisateur qui souhaite se connecter à la base de donnée.
+
 ![Capture d’écran 2023-05-30 232655](https://github.com/bahuwart/Projet-admin-2/assets/116923453/ac51afcf-44c4-4997-a65e-b82fccb19e25)
 
 ## Certificats SSL
@@ -41,4 +42,18 @@ Bien évidemment il ne faut pas oublier d'ouvrir les ports 80 et 443.
 ## Test de connexion depuis l'interne
 Pour tester la connexion au sites web depuis l'interne, il suffit de joindre le site avec un utilisateur interne. Cet utilisateur interne est représenté 
 par un conteneur docker appelé pc1 qui fait parti du réseau interne.
-pour rentrer dans ce container il faut faire la commande
+pour rentrer dans ce container il faut faire la commande **docker exec -it pc1 bash**.
+Ensuite, lorsque l'on est bien dans le pc1, on fait la commande **links http://b2b.woodytoys.interne** (ou **links http://www.woodytoys.interne** pour le site statique)
+![Capture d’écran 2023-05-31 151439](https://github.com/bahuwart/Projet-admin-2/assets/116923453/db14037b-fb86-4da1-b3c9-d91be5b566bf)
+> le site dynamique s'affiche bien
+
+## Tester la connexion depuis l'externe
+Pour tester la connexion externe, il suffit de taper le nom de domaine du site dans la bar de recherche du navigateur. Comme le site est protégé en https, on peut y accéder avec https.
+
+![Capture d’écran 2023-05-31 151900](https://github.com/bahuwart/Projet-admin-2/assets/116923453/24ce0fa4-2faf-4844-9620-32f29ac7f296)
+
+Grâce au virtual hosting, on peut accéder au site en changeant sont nom.
+
+![Capture d’écran 2023-05-31 151937](https://github.com/bahuwart/Projet-admin-2/assets/116923453/65a727ca-f939-45aa-a9a2-2af91e9564dc)
+
+

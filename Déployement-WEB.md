@@ -52,7 +52,7 @@ Pour tester la connexion externe, il suffit de taper le nom de domaine du site d
 
 ![Capture d’écran 2023-05-31 151900](https://github.com/bahuwart/Projet-admin-2/assets/116923453/24ce0fa4-2faf-4844-9620-32f29ac7f296)
 
-Grâce au virtual hosting, on peut accéder au site en changeant sont nom.
+Grâce au virtual hosting, on peut accéder au site dynamique en changeant l'url.
 
 ![Capture d’écran 2023-05-31 151937](https://github.com/bahuwart/Projet-admin-2/assets/116923453/65a727ca-f939-45aa-a9a2-2af91e9564dc)
 

@@ -68,7 +68,7 @@ Pour finir on copy le fichier setup.sql dans le containeur docker lors du lancem
 
 ![Capture d’écran 2023-05-31 153441](https://github.com/bahuwart/Projet-admin-2/assets/116923453/c39af1bb-091f-48b6-a0b2-717599e59883)
 
-le fichier setup.sql contient les tables, les users et les données de la base de donnée qui seront créés lors du lancement du container.
+le fichier setup.sql contient les tables, les users et les données de la base de donnée qui seront créés lors du lancement du conteneur.
 
 ![Capture d’écran 2023-05-31 153527](https://github.com/bahuwart/Projet-admin-2/assets/116923453/e6824d70-2bb0-483c-8ad8-d8ee83d3a9ff)
 

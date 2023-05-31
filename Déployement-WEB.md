@@ -37,3 +37,8 @@ Enfin, les fichiers de configuration sont activés et le serveur web apache est 
 Bien évidemment il ne faut pas oublier d'ouvrir les ports 80 et 443.
 
 ![Capture d’écran 2023-05-30 234503](https://github.com/bahuwart/Projet-admin-2/assets/116923453/c5ac3730-54a2-49e6-b553-f3216320644c)
+
+## Test de connexion depuis l'interne
+Pour tester la connexion au sites web depuis l'interne, il suffit de joindre le site avec un utilisateur interne. Cet utilisateur interne est représenté 
+par un conteneur docker appelé pc1 qui fait parti du réseau interne.
+pour rentrer dans ce container il faut faire la commande

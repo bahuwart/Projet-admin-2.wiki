@@ -1,9 +1,11 @@
-## Il exites 5 failles potentielles qui menacent la sécurité d'un service d'email. Pour chacune de ces failles, il existe des solutions logiciel pour protéger un service mail. Ces 5 failles sont : 
+# Sécurité Mail
+Il existe 5 failles potentielles qui menacent la sécurité d'un service d'email. Pour chacune de ces failles, il existe des solutions logiciel pour protéger le service mail. Ces 5 failles sont : 
 1. La connexion au serveur
 2. L'accès aux emails 
 3. La gestion des spams
 4. Le stockage des emails
-5. La prévention du spoofing.
+5. La prévention du spoofing
+
 Nous allons quelles sont les problèmes de ces failles et les solutions à mettre en place pour les sécurisées.
 
 

@@ -72,3 +72,6 @@ le fichier setup.sql contient les tables, les users et les données de la base d
 
 ![Capture d’écran 2023-05-31 153527](https://github.com/bahuwart/Projet-admin-2/assets/116923453/e6824d70-2bb0-483c-8ad8-d8ee83d3a9ff)
 
+## Erreurs et maintenance
+
+Le site web et la db étant liés par un docker-compose. On peut aisément voir les logs en cas que problèmes lors du lancement du docker-compose avec la commande **docker-compose up**. attention à ne par rajouter l'option -d à la commande car cela empêcherait dès lors de voir les logs.

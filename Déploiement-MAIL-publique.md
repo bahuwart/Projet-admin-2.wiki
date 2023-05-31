@@ -1,6 +1,6 @@
 # Créer le serveur mail
 
-La création d'un serveur mail accessible en publique ne diffère pas beaucoup de la création d'un serveur mail accessible en interne. Dans cette documentation je ne vais aborder que les points nécessaires pour faire en sorte que votre serveur mail soit accessible en publique, donc si vous voulez avoir toutes les explications sur les commandes de bases que je ne vais pas expliquer ici n'hésitez pas à aller regarder ma première page de documentation qui s'intitule : [Déploiement MAIL interne.](https://github.com/bahuwart/Projet-admin-2/wiki/Déploiement-MAIL-interne)
+La création d'un serveur mail accessible en publique ne diffère pas beaucoup de la création d'un serveur mail accessible en interne. Dans cette documentation je ne vais aborder que les points nécessaires pour faire en sorte que votre serveur mail soit accessible en publique, donc si vous voulez avoir toutes les explications sur les commandes de bases que je ne vais pas expliquer ici, n'hésitez pas à aller regarder ma première page de documentation qui s'intitule : [Déploiement MAIL interne.](https://github.com/bahuwart/Projet-admin-2/wiki/Déploiement-MAIL-interne)
 
 Pour la création du Dockerfile, nous allons reprendre la même configuration que pour le mail interne à une différence, nous allons ajouter une commande permettant d'ajouter le package "_OpenSSL_". Ce package va nous être utile afin de sécuriser les communications avec l'extérieur. Imaginons que vous souhaitez envoyer un message secret à quelqu'un via Internet, SSL/TLS va se comporter comme une enveloppe sécurisée qui protège votre message pendant son transport.
 
@@ -93,11 +93,11 @@ smtpd_relay_restrictions = permit_mynetworks, reject
 inet_interfaces = all
 ```
 
-Comment vous pouvez l'avoir remarqué, pas mal de choses se sont ajouté dans ce fichier de configuration pour rendre notre serveur mail accessible en publique. La majorité des nouvelles lignes sont directement commentées dans le fichiers, je vais vous donner une explication pour celles qui ne sont pas commentées : 
+Comment vous pouvez l'avoir remarqué, pas mal de choses se sont ajouté dans ce fichier de configuration pour rendre notre serveur mail accessible en publique. La majorité des nouvelles lignes sont directement commentées dans le fichier, je vais donc vous donner une explication pour celles qui ne sont pas commentées : 
 
 * Premièrement, le "_hostname_" et le nom de domaine ont été changé. Respectivement "mail.woodytoys.interne" et "woodytoys.interne" dans l'ancien fichier, ils ont été changé en "mail.m2-3.ephec-ti.be" et "m2-3.ephec-ti.be". Cela signifie qu'en gros, les adresses mail de l'entreprise pouvant communiquer avec l'extérieur seront nommées "XXXXX@m2-3.ephec-ti.be" au lieu de "XXXXX@woodytoys.interne".
 
-* Deuxièmement, il y a l'ajout de toute la partie faisant référence à TLS. Il y a à chaque fois un commentaire à côté des ligne pour le TLS, mais j'aimerais parler de deux en particulier : celles en rapport avec la clé privé TLS et le certificat TLS. 
+* Deuxièmement, il y a l'ajout de toute la partie faisant référence à TLS. Il y a à chaque fois un commentaire à côté des ligne pour le TLS, mais j'aimerais parler de deux lignes en particulier : celles en rapport avec la clé privé TLS et le certificat TLS. 
 
 Une clé privé TLS ressemble à cela : 
 
@@ -111,7 +111,7 @@ Ces deux éléments sont des éléments essentiels pour une communication sécur
 
 ***
 
-Une fois que tous nos fichiers sont correctement configurés, il ne nous reste plus qu'à créer notre image et lancer notre conteneur. La création de l'image de se exactement de la même manière que pour le mail interne, mais le lancement du conteneur va se faire d'un manière un peu différente. Etant donné que pour le serveur mail interne aucun mail ne devait sortir, la précision des ports que nous allions utilisés ne portait aucune importance. Dans le cadre d'un serveur mail qui doit être accessible en publique, il en est une tout autre histoire. 
+Une fois que tous nos fichiers sont correctement configurés, il ne nous reste plus qu'à créer notre image et lancer notre conteneur. La création de l'image se fait exactement de la même manière que pour le mail interne, mais le lancement du conteneur va se faire d'un manière un peu différente. Etant donné que pour le serveur mail interne, aucun mail ne devait sortir, la précision des ports que nous avions utilisés ne portait aucune importance. Dans le cadre d'un serveur mail qui doit être accessible en publique, il en est une tout autre histoire. 
 
 Lors du "docker run", nous allons devoir spécifier les ports que le conteneur va utiliser afin de pouvoir envoyer et recevoir de mails. Les ports sont les suivant : 
 - Port 587: port standard utilisé pour le protocole SMTP avec chiffrement TLS
@@ -139,4 +139,4 @@ docker run -d -p 587:587 -p 465:465 -p 143:143 -p 110:110 --name mail_publique m
 
 Notre serveur mail accessible en publique est maintenant créé, il nous reste plus qu'à tester si tout fonctionne correctement. Pour cela, nous allons opter pour la même technique que pour le mail interne, nous allons devoir créer un utilisateur dans le terminal du serveur mail publique. La création se fait exactement de la même manière que pour le mail interne. 
 
-Une fois fait, il ne vous reste plus qu'à vous envoyer un mail depuis votre adresse mail personnelle vers votre nouvelle adresse mail ayant comme nom de domaine "m2-3.ephec-ti.be" pour voir si votre serveur fonctionne bien. 
+Une fois fait, il ne vous reste plus qu'à vous envoyer un mail depuis votre adresse mail personnelle vers votre nouvel utilisateur créé dans le terminal du mail publique, celui-ci possédant une adresse mail ayant comme nom de domaine "m2-3.ephec-ti.be", pour voir si votre serveur fonctionne bien. 

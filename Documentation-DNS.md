@@ -5,4 +5,11 @@ La partie interne est accessible seulement de l'interne et permet de résoudre l
 
 ## DNS interne
 
+Pour le dns interne il faut faire en sorte d'accepter seulement certaine adresse ip. 
 
+```
+        allow-recursion {
+                172.18.0.0/16;
+                127.0.0.1/32;
+        };
+```

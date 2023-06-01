@@ -1,6 +1,6 @@
 ## Analyses
 
-* [DNS]()
+* [Cloud](https://github.com/bahuwart/Projet-admin-2/wiki/Analyse-Cloud)
 * [Web](https://github.com/bahuwart/Projet-admin-2/wiki/Analyse-service-WEB)
 * [Mail](https://github.com/bahuwart/Projet-admin-2/wiki/Analyse-service-MAIL)
 

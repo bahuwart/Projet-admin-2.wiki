@@ -4,7 +4,6 @@ On a une partie interne et un partie externe.
 La partie interne est accessible seulement de l'interne et permet de résoudre les différents services interne tandis que la partie externe permet à tout le monde d'accéder au ressources dns public notamment le site b2b et www.
 
 ## DNS interne
-
 Pour le dns interne il faut faire en sorte d'accepter seulement certaine adresse ip. 
 
 ```
@@ -13,6 +12,72 @@ Pour le dns interne il faut faire en sorte d'accepter seulement certaine adresse
                 127.0.0.1/32;
         };
 ```
+
+resolver : 
+
+```
+FROM ubuntu/bind9
+
+RUN apt-get update && apt-get install -y bind9
+COPY named.conf /etc/bind/
+RUN mkdir /var/log/named
+EXPOSE 53/tcp
+EXPOSE 53/udp
+
+CMD ["/usr/sbin/named","-g"]
+```
+```
+zone "." IN {
+        type hint;
+        file "/usr/share/dns/root.hints";
+};
+
+
+
+zone "localhost" IN {
+        type master;
+        file "db.local";
+        allow-update { none; };
+        notify no;
+};
+
+
+zone "127.in-addr.arpa" IN {
+        type master;
+        file "db.127";
+        allow-update { none; };
+        notify no;
+};
+
+zone "woodytoys.interne" IN {
+        type forward;
+        forwarders {172.18.0.3;};
+        forward only;
+};
+
+zone "0.18.172.in-addr.arpa" IN {
+        type forward;
+        forwarders {172.18.0.3;};
+        forward only;
+};
+```
+
+SOA : 
+
+```
+FROM ubuntu/bind9
+
+RUN apt-get update && apt-get install -y bind9
+COPY named.conf /etc/bind/
+COPY forward /etc/bind/
+COPY reverse /etc/bind/
+RUN mkdir /var/log/named
+EXPOSE 53/tcp
+EXPOSE 53/udp
+
+CMD ["/usr/sbin/named","-g"]
+```
+
 
 ici on définit qui est le maitre pour la zone et où se trouve son fichier de zone. 
 

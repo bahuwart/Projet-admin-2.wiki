@@ -197,7 +197,7 @@ $TTL 86400
 204    IN     PTR    www.m2-3.ephec-ti.be.
 204    IN     PTR    mail.m2-3.ephec-ti.be.
 ```
-## Démarrer le service
+## Démarrer les service dns
 
 le service dns interne est initialisé dans le docker-compose.yml du projet tandis que le soa publique est démarré séparément ce qui facilite l'update des clés dnssec et des zones.
 il ne faut pas oublier de mapper le port 53 de la machine hôte au container soa_externe pour UDP et TCP afin qu'il puisse récupérer les requêtes dns venant d'internet sans problème.
@@ -298,3 +298,43 @@ networks:
         - subnet: 172.18.0.0/16
 ```
 
+### DNS externe
+dans le dossier soa2 du projet
+```
+docker build -t soa_externe .
+docker run -d -p 53:53/tcp -p 53:53/udp --name soa_externe soa_externe
+```
+```
+docker exec -it soa_externe /bin/bash
+
+cd /etc/bind
+
+dnssec-keygen -a RSASHA256 -b 4096 -n ZONE m2-3.ephec-ti.be
+dnssec-keygen -f KSK -a RSASHA256 -b 4096 -n ZONE m2-3.ephec-ti.be
+
+for key in `ls Km2-3.ephec-ti.be*.key`
+do
+echo "\$INCLUDE /etc/bind/$key">> forward
+done
+
+
+dnssec-signzone -A -3 $(head -c 1000 /dev/random | sha1sum | cut -b 1-16) -N INCREMENT -o m2-3.ephec-ti.be -t forward
+
+```
+
+## Update des services
+
+Si on veut rajouter un service interne ou rajouter une ressource accessible à tous sur internet, il suffit de rajouter un RR (ressource record) dans les fichiers de zone (forward, reverse) correspondant 
+
+forward : 
+```
+example   IN   A   <IP ADDRESS>
+```
+
+après accessible sous cet forme : example.domain.xyz
+
+
+reverse : 
+```
+IP       IN      PTR     example.domain.xyz
+```

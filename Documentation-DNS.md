@@ -338,3 +338,12 @@ reverse :
 ```
 IP       IN      PTR     example.domain.xyz
 ```
+
+
+## Test 
+
+Pour tester si le dns fonctionne il suffit de ping ou de dig la ressource voulue
+
+```
+ping www.m2-3.ephec-ti.be OR  dig www.m2-3.ephec-ti.be
+```

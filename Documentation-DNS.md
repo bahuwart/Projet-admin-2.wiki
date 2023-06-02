@@ -1,4 +1,4 @@
-## configuration générale
+## Configuration générale
 
 On a une partie interne et un partie externe. 
 La partie interne est accessible seulement de l'interne et permet de résoudre les différents services interne tandis que la partie externe permet à tout le monde d'accéder au ressources dns public notamment le site b2b et www.
@@ -13,3 +13,288 @@ Pour le dns interne il faut faire en sorte d'accepter seulement certaine adresse
                 127.0.0.1/32;
         };
 ```
+
+ici on définit qui est le maitre pour la zone et où se trouve son fichier de zone. 
+
+```
+zone "." IN {
+        type hint;
+        file "/usr/share/dns/root.hints";
+};
+
+
+
+zone "localhost" IN {
+        type master;
+        file "db.local";
+        allow-update { none; };
+        notify no;
+};
+
+
+zone "127.in-addr.arpa" IN {
+        type master;
+        file "db.127";
+        allow-update { none; };
+        notify no;
+};
+
+zone "woodytoys.interne" IN {
+        type master;
+        file "/etc/bind/forward";
+        allow-update {none;};
+        notify no;
+};
+
+zone "0.18.172.in-addr.arpa" IN {
+        type master;
+        file "etc/bind/reverse";
+        allow-update {none;};
+        notify no;
+};
+```
+
+il y a le fichier de zone forward et reverse, forward permet de résoudre les nom de domaines vers adresse ip et le reverse des adresses ip aux nom de domaines
+
+forward : 
+```
+$ORIGIN woodytoys.interne.
+$TTL 86400
+@     IN     SOA    soa.woodytoys.interne.     hostmaster.woodytoys.interne. (
+                    2001062501 ; serial
+                    21600      ; refresh after 6 hours
+                    3600       ; retry after 1 hour
+                    604800     ; expire after 1 week
+                    86400 )    ; minimum TTL of 1 day
+
+      IN     NS     soa.woodytoys.interne.
+
+      IN     MX     10     mail.woodytoys.interne.
+
+dns             IN     A       172.18.0.2
+soa             IN     A       172.18.0.3
+www             IN     A       172.18.0.5
+mail            IN     A       172.18.0.4
+db              IN     A       172.18.0.6
+```
+
+reverse: 
+```
+$ORIGIN 0.18.172.in-addr.arpa.
+$TTL 86400
+@     IN     SOA    soa.woodytoys.interne.     hostmaster.woodytoys.interne. (
+                    2001062501 ; serial
+                    21600      ; refresh after 6 hours
+                    3600       ; retry after 1 hour
+                    604800     ; expire after 1 week
+                    86400 )    ; minimum TTL of 1 day
+
+        IN      NS      soa.woodytoys.interne.
+
+2       IN      PTR     dns.woodytoys.interne.
+3       IN      PTR     soa.woodytoys.interne.
+5       IN      PTR     www.woodytoys.interne.
+4       IN      PTR     mail.woodytoys.interne.
+6       IN      PTR     db.woodytoys.interne.
+```
+## DNS Publique 
+
+ici on définit qui est le maitre pour la zone et où se trouve son fichier de zone ainsi que la configuration pour activer le dnssec. Ici on accepte toutes les requêtes provenant de l'extérieur. 
+
+```
+options {
+        directory "/var/cache/bind";
+        allow-query { any; };
+        allow-recursion {none;};
+
+        // Configure the IPs to listen on here.
+        listen-on port 53 {any;};
+        listen-on-v6 { none; };
+        pid-file "/var/run/named/named.pid";
+        allow-transfer { none; };
+        dnssec-enable yes;
+        dnssec-validation yes;
+        dnssec-lookaside auto;
+};
+
+
+
+zone "." IN {
+        type hint;
+        file "/usr/share/dns/root.hints";
+};
+
+
+
+zone "localhost" IN {
+        type master;
+        file "db.local";
+        allow-update { none; };
+        notify no;
+};
+
+
+zone "127.in-addr.arpa" IN {
+        type master;
+        file "db.127";
+        allow-update { none; };
+        notify no;
+};
+
+zone "m2-3.ephec-ti.be" IN {
+        type master;
+        file "/etc/bind/forward.signed";
+        notify yes;
+};
+
+
+zone "166.236.52.in-addr.arpa" IN {
+        type master;
+        file "/etc/bind/reverse";
+        allow-update {none;};
+        notify no;
+};
+```
+
+Il y a le fichier de zone forward et reverse. Forward permet de résoudre les nom de domaines vers adresse ip. Reverse, des adresses ip aux nom de domaines.
+
+forward : 
+```
+$ORIGIN m2-3.ephec-ti.be.
+$TTL 86400
+@     IN     SOA    ns.m2-3.ephec-ti.be.     hostmaster.m2-3.ephec-ti.be. (
+                    2001062501 ; serial
+                    21600      ; refresh after 6 hours
+                    3600       ; retry after 1 hour
+                    604800     ; expire after 1 week
+                    86400 )    ; minimum TTL of 1 day
+
+      IN     NS     ns.m2-3.ephec-ti.be.
+
+      IN     MX     10     mail.m2-3.ephec-ti.be.
+
+ns              IN     A       52.236.166.204
+www             IN     A       52.236.166.204
+mail            IN     A       52.236.166.204
+b2b             IN     A       52.236.166.204
+```
+
+reverse: 
+```
+$ORIGIN 166.236.52.in-addr.arpa.
+$TTL 86400
+@    IN     SOA     ns.m2-3.ephec-ti.be. hostmaster.m2-3.ephec-ti.be. (
+                    2001062501 ; serial
+                    21600      ; refresh after 6 hours
+                    3600       ; retry after 1 hour
+                    604800     ; expire after 1 week
+                    86400 )    ; minimum TTL of 1 day
+
+     IN     NS     ns.m2-3.ephec-ti.be.
+
+       IN     MX     mail.m2-3.ephec-ti.be.
+204    IN     PTR    ns.m2-3.ephec-ti.be.
+204    IN     PTR    www.m2-3.ephec-ti.be.
+204    IN     PTR    mail.m2-3.ephec-ti.be.
+```
+## Démarrer le service
+
+le service dns interne est initialisé dans le docker-compose.yml du projet tandis que le soa publique est démarré séparément ce qui facilite l'update des clés dnssec et des zones.
+il ne faut pas oublier de mapper le port 53 de la machine hôte au container soa_externe pour UDP et TCP afin qu'il puisse récupérer les requêtes dns venant d'internet sans problème.
+
+```
+version: '3'
+
+services:
+  pc1:
+    build:
+      context: pc1/
+      dockerfile: Dockerfile
+    networks:
+      intranet:
+        ipv4_address: 172.18.0.7
+    dns:
+      - 172.18.0.3
+    container_name: pc1
+
+  pc2:
+    build:
+      context: pc2/
+      dockerfile: Dockerfile
+    networks:
+      intranet:
+        ipv4_address: 172.18.0.8
+    dns:
+      - 172.18.0.3
+    container_name: pc2
+
+  mail:
+    build:
+      context: mail/
+      dockerfile: Dockerfile
+    networks:
+      intranet:
+        ipv4_address: 172.18.0.4
+    dns:
+      - 172.18.0.3
+    container_name: mail
+
+  dns:
+    build:
+      context: dns/
+      dockerfile: Dockerfile
+    networks:
+      intranet:
+        ipv4_address: 172.18.0.2
+    dns:
+      - 172.18.0.3
+    container_name: dns
+
+  soa:
+    build:
+      context: soa/
+      dockerfile: Dockerfile
+    networks:
+      intranet:
+        ipv4_address: 172.18.0.3
+    dns:
+      - 172.18.0.3
+    container_name: soa
+
+  db:
+    build:
+      context: db/
+      dockerfile: Dockerfile
+    networks:
+      intranet:
+        ipv4_address: 172.18.0.6
+    dns:
+      - 172.18.0.3
+    container_name: db
+
+  web2:
+    build:
+      context: web2/
+      dockerfile: Dockerfile
+    networks:
+      intranet:
+        ipv4_address: 172.18.0.5
+    dns:
+      - 172.18.0.3
+    container_name: web2
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - db
+
+
+networks:
+  intranet:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.18.0.0/16
+```
+

@@ -214,7 +214,6 @@ zone "0.18.172.in-addr.arpa" IN {
         notify no;
 };
 ```
-Ici on définit bien pour cet configurations que c'est le maitre de la zone "woodytoys.interne" et de la zone reverse.
 
 ### Fichier de zones
 
@@ -268,21 +267,23 @@ ici on définit qui est le maitre pour la zone et où se trouve son fichier de z
 ```
 options {
         directory "/var/cache/bind";
+        // Accepte toutes les requêtes
         allow-query { any; };
         allow-recursion {none;};
 
-        // Configure the IPs to listen on here.
+        // Configurer pour écouter sur le port 53
         listen-on port 53 {any;};
         listen-on-v6 { none; };
         pid-file "/var/run/named/named.pid";
         allow-transfer { none; };
+        // Active le dnssec
         dnssec-enable yes;
         dnssec-validation yes;
         dnssec-lookaside auto;
 };
+```
 
-
-
+```
 zone "." IN {
         type hint;
         file "/usr/share/dns/root.hints";

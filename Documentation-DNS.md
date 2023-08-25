@@ -266,7 +266,9 @@ ici on définit qui est le maitre pour la zone et où se trouve son fichier de z
 
 ```
 options {
+
         directory "/var/cache/bind";
+
         // Accepte toutes les requêtes
         allow-query { any; };
         allow-recursion {none;};
@@ -276,6 +278,7 @@ options {
         listen-on-v6 { none; };
         pid-file "/var/run/named/named.pid";
         allow-transfer { none; };
+
         // Active le dnssec
         dnssec-enable yes;
         dnssec-validation yes;

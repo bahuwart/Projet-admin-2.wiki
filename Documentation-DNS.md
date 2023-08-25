@@ -115,12 +115,14 @@ zone "woodytoys.interne" IN {
 - Type : forward
 - Serveurs de redirection (forwarders) : 172.18.0.3
 - Redirection uniquement : oui
-Explication :
 
-Cette zone est configurée pour rediriger toutes les requêtes vers le domaine "woodytoys.interne" vers le serveur DNS à l'adresse IP 172.18.0.3.
+**Explication** :
+
+Cette zone est configurée pour rediriger toutes les requêtes vers le domaine "woodytoys.interne" vers le serveur DNS à l'adresse IP 172.18.0.3 qui est le SOA de la zone.
 Le type forward indique que les requêtes seront redirigées vers les serveurs configurés comme forwarders.
 forward only; spécifie que ce serveur ne répondra qu'aux requêtes de redirection et ne résoudra pas localement les noms de cette zone.
 
+### Zone "0.18.172.in-addr.arpa" :
 
 ```
 zone "0.18.172.in-addr.arpa" IN {
@@ -129,20 +131,46 @@ zone "0.18.172.in-addr.arpa" IN {
         forward only;
 };
 ```
+**Caractéristiques** :
 
-SOA : 
+- Type : forward
+- Serveurs de redirection (forwarders) : 172.18.0.3
+- Redirection uniquement : oui
+
+**Explication** :
+
+Cette zone est similaire à la zone précédente, mais elle gère la résolution inversée pour les adresses IP dans le bloc 172.18.0.0/16.
+Les requêtes de résolution inversée pour ces adresses IP seront redirigées vers le serveur DNS à l'adresse IP 172.18.0.3.
+
+
+## SOA : 
 
 ```
+# Utilisez l'image de base Ubuntu avec BIND9 préinstallé
 FROM ubuntu/bind9
 
+# Met à jour les sources de paquets et installe BIND9
 RUN apt-get update && apt-get install -y bind9
+
+# Copie le fichier de configuration principal named.conf dans /etc/bind/
 COPY named.conf /etc/bind/
+
+# Copie le dossier "forward" contenant les configurations de zone vers /etc/bind/
 COPY forward /etc/bind/
+
+# Copie le dossier "reverse" contenant les configurations de zone inversée vers /etc/bind/
 COPY reverse /etc/bind/
+
+# Crée un répertoire pour les fichiers journaux de BIND
 RUN mkdir /var/log/named
+
+# Expose le port 53 en mode TCP pour les requêtes DNS entrantes
 EXPOSE 53/tcp
+
+# Expose le port 53 en mode UDP pour les requêtes DNS entrantes
 EXPOSE 53/udp
 
+# Commande par défaut qui sera exécutée lorsque le conteneur démarre
 CMD ["/usr/sbin/named","-g"]
 ```
 
@@ -186,6 +214,9 @@ zone "0.18.172.in-addr.arpa" IN {
         notify no;
 };
 ```
+Ici on définit bien pour cet configurations que c'est le maitre de la zone "woodytoys.interne" et de la zone reverse.
+
+### Fichier de zones
 
 il y a le fichier de zone forward et reverse, forward permet de résoudre les nom de domaines vers adresse ip et le reverse des adresses ip aux nom de domaines
 

@@ -16,45 +16,113 @@ Pour le dns interne il faut faire en sorte d'accepter seulement certaine adresse
 resolver : 
 
 ```
+# Utilisez l'image de base Ubuntu avec BIND9 préinstallé
 FROM ubuntu/bind9
 
+# Met à jour les sources de paquets et installe BIND9
 RUN apt-get update && apt-get install -y bind9
+
+# Copie le fichier named.conf dans le répertoire /etc/bind/
 COPY named.conf /etc/bind/
+
+# Crée un répertoire pour les fichiers journaux de BIND
 RUN mkdir /var/log/named
+
+# Expose le port 53 en mode TCP pour les requêtes DNS entrantes
 EXPOSE 53/tcp
+
+# Expose le port 53 en mode UDP pour les requêtes DNS entrantes
 EXPOSE 53/udp
 
+# Commande par défaut qui sera exécutée lorsque le conteneur démarre
 CMD ["/usr/sbin/named","-g"]
 ```
+
+### Zone racine (".") :
 ```
 zone "." IN {
         type hint;
         file "/usr/share/dns/root.hints";
 };
+```
+**Caractéristiques** :
 
+- Type : hint
+- Fichier : "/usr/share/dns/root.hints"
 
+**Explication** :
 
+Cette zone est configurée avec le type hint, ce qui indique au serveur BIND que cette zone contient des indices (hints) pour la résolution DNS.
+Le fichier "/usr/share/dns/root.hints" contient des informations sur les serveurs racines de l'Internet, ce qui permet à ce serveur BIND de démarrer la résolution des noms à partir de ces serveurs racines.
+
+### Zone "localhost" : 
+
+```
 zone "localhost" IN {
         type master;
         file "db.local";
         allow-update { none; };
         notify no;
 };
+```
 
+**Caractéristique** : 
 
+- Cette zone gère les enregistrements DNS pour le nom de domaine "localhost".
+- Elle est de type master, ce qui signifie que le serveur BIND gère directement les enregistrements de cette zone.
+- Le fichier "db.local" contient les enregistrements de cette zone.
+- Les mises à jour sont désactivées avec allow-update { none; } pour empêcher toute modification non autorisée.
+- Les notifications sont désactivées avec notify no; pour éviter l'envoi de notifications lors de mises à jour.
+
+**Explication** : 
+
+La zone "localhost" est utilisée pour gérer les enregistrements DNS liés au nom de domaine spécial "localhost". Le nom de domaine "localhost" est utilisé pour faire référence à la machine locale. Cette zone est généralement présente pour permettre au serveur DNS de résoudre le nom "localhost" en une adresse IP spéciale (127.0.0.1), qui est l'adresse IP loopback, et inversement.
+
+### Zone "127.in-addr.arpa" :
+
+```
 zone "127.in-addr.arpa" IN {
         type master;
         file "db.127";
         allow-update { none; };
         notify no;
 };
+```
+**Caractéristiques** :
 
+- Type : master
+- Fichier : "db.127"
+- Mises à jour autorisées : none
+- Notification : désactivée
+
+**Explication** :
+
+Cette zone gère la résolution inversée pour les adresses IP dans le bloc 127.0.0.0/8 (utilisé pour localhost).
+Elle est également de type master et contient les enregistrements de cette zone.
+Les mises à jour sont désactivées pour la sécurité et les notifications sont désactivées pour éviter les notifications de mises à jour.
+
+### Zone "woodytoys.interne" :
+
+```
 zone "woodytoys.interne" IN {
         type forward;
         forwarders {172.18.0.3;};
         forward only;
 };
+```
+**Caractéristiques** :
 
+- Type : forward
+- Serveurs de redirection (forwarders) : 172.18.0.3
+- Redirection uniquement : oui
+Explication :
+
+Cette zone est configurée pour rediriger toutes les requêtes vers le domaine "woodytoys.interne" vers le serveur DNS à l'adresse IP 172.18.0.3.
+Le type forward indique que les requêtes seront redirigées vers les serveurs configurés comme forwarders.
+forward only; spécifie que ce serveur ne répondra qu'aux requêtes de redirection et ne résoudra pas localement les noms de cette zone.
+
+
+```
 zone "0.18.172.in-addr.arpa" IN {
         type forward;
         forwarders {172.18.0.3;};
